@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "yesidcasallas.online"
+        }
+      ],
+      "destination": "https://yesidcasallas.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yesidcasallas.online"
+        }
+      ],
+      "destination": "https://yesidcasallas.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yesidcasallas.com"
+        }
+      ],
+      "destination": "https://yesidcasallas.com/:path*",
+      "permanent": true
+    }
+  ]
+}

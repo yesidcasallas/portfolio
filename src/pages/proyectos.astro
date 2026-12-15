@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import ProjectList from '../components/ProjectList.astro'
+import Footer from '../components/Footer.astro'
+import { PROJECTS, GITHUB_URL, SITE } from '../data/site'
+
+const title = `Proyectos | ${SITE.name}`
+const description =
+  'Proyectos de Yesid Casallas, desarrollador FullStack: imágenes de producto con IA para e-commerce, radar de ofertas, radicación y auditoría para IPS, geovisor y detección de cáncer de pulmón con machine learning.'
+
+const site = Astro.site ?? new URL('https://yesidcasallas.com')
+const pageUrl = new URL('/proyectos', site).href
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  url: pageUrl,
+  description,
+  author: { '@type': 'Person', name: SITE.name, url: site.href },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: PROJECTS.length,
+    itemListElement: PROJECTS.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: p.title,
+        description: p.description,
+        ...(p.tech.length ? { keywords: p.tech.join(', ') } : {}),
+        ...(p.demo || p.repo ? { url: p.demo ?? p.repo } : {}),
+      },
+    })),
+  },
+}
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: pageUrl },
+  ],
+}
+---
+
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+  <Nav />
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="crumbs label" aria-label="Ruta de navegación" data-reveal="fade">
+          <ol role="list">
+            <li><a href="/">Inicio</a></li>
+            <li aria-current="page">Proyectos</li>
+          </ol>
+        </nav>
+
+        <h1 class="page-title" id="page-title" data-reveal="lines">
+          <span class="line"><span>Proyectos</span></span>
+        </h1>
+
+        <div class="page-head__foot" data-reveal data-delay="200">
+          <p class="lead">
+            Lo que he construido: productos web, herramientas internas y modelos de machine learning,
+            desde la interfaz hasta la infraestructura.
+          </p>
+          <p class="pill pill--accent">{PROJECTS.length} proyectos</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-list" aria-label="Lista de proyectos">
+      <div class="container">
+        <ProjectList projects={PROJECTS} titleTag="h2" />
+
+        <hr class="divider page-end" data-reveal />
+
+        <div class="page-cta" data-reveal>
+          <p class="page-cta__text">¿Tienes un proyecto en mente?</p>
+          <div class="page-cta__actions">
+            <a class="btn btn--primary" href="/#contacto">
+              Hablemos
+              <span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              Ver GitHub
+              <span class="btn__icon" aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (se abre en otra pestaña)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page-head {
+    padding-top: calc(var(--nav-height) + clamp(40px, 8vw, 96px));
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: var(--space-2);
+    color: var(--muted);
+  }
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 12px;
+  }
+  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .crumbs [aria-current='page'] { color: var(--ink); }
+
+  /* Título póster: "Proyectos" (9 letras) cabe en 320px con margen */
+  .page-title {
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 1rem + 11vw, 10rem);
+    font-weight: var(--w-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--accent-ink);
+  }
+  :global([data-theme='dark']) .page-title {
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 0.95;
+  }
+
+  .page-head__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  .page-list { padding-top: clamp(24px, 4vw, 48px); }
+  /* La lista trae su propio margen superior pensado para ir bajo un título */
+  .page-list :global(.projects__list) { margin-top: 0; }
+
+  .page-end { margin-top: clamp(48px, 7vw, 96px); }
+
+  .page-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6) var(--space-8);
+    margin-top: var(--space-10);
+  }
+
+  .page-cta__text {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--w-heading);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+    color: var(--ink);
+  }
+
+  .page-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
