@@ -4,6 +4,7 @@ import '@fontsource-variable/inter'
 import '../styles/global.css'
 import { SITE, SOCIALS } from '../data/site'
 import photo from '../assets/user.webp'
+import { cleanPath } from '../scripts/paths'
 
 interface Props {
   title?: string
@@ -17,8 +18,8 @@ const {
   noindex = false,
 } = Astro.props
 
-const site = Astro.site ?? new URL('https://www.yesidcasallas.online')
-const canonical = new URL(Astro.url.pathname, site).href
+const site = Astro.site ?? new URL('https://yesidcasallas.com')
+const canonical = new URL(cleanPath(Astro.url.pathname), site).href
 const imageUrl = new URL(photo.src, site).href
 
 const jsonLd = {
@@ -58,7 +59,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
@@ -84,8 +85,9 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Saltar al contenido</a>
     <slot />
 

@@ -1,22 +1,29 @@
 ---
 import { GITHUB_URL } from '../data/site'
+import { cleanPath } from '../scripts/paths'
 
 const links = [
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/#contacto', label: 'Contacto' },
 ]
+
+const path = cleanPath(Astro.url.pathname)
+const isCurrent = (href: string) => href === path
 ---
 
 <header class="nav" data-nav>
   <div class="nav__inner container">
-    <a class="nav__logo" href="#inicio" aria-label="Yesid Casallas, ir al inicio">
+    <a class="nav__logo" href="/">
       <span aria-hidden="true">YC</span>
+      <span class="visually-hidden">Yesid Casallas, inicio</span>
     </a>
 
     <nav class="nav__links" aria-label="Principal">
       <ul role="list">
-        {links.map((l) => <li><a class="nav__link" href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => (
+          <li><a class="nav__link" href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
       </ul>
     </nav>
 
@@ -59,7 +66,7 @@ const links = [
     <nav class="container" aria-label="Menú móvil">
       <ul role="list" class="menu__list">
         {links.map((l, i) => (
-          <li style={`--i:${i}`}><a class="menu__link" href={l.href} data-menu-link>{l.label}</a></li>
+          <li style={`--i:${i}`}><a class="menu__link" href={l.href} data-menu-link aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
         ))}
         <li style="--i:3"><a class="menu__link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
@@ -178,7 +185,9 @@ const links = [
     transform-origin: right;
     transition: transform var(--dur-base) var(--ease-glide);
   }
-  .nav__link:hover { color: var(--ink); }
+  .nav__link:hover,
+  .nav__link[aria-current='page'] { color: var(--ink); }
+  .nav__link[aria-current='page']::after { transform: scaleX(1); }
   .nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
   :global([data-theme='light']) .nav__link:hover { color: var(--accent-ink); }
   :global([data-theme='dark']) .nav__link { font-size: 0.75rem; }

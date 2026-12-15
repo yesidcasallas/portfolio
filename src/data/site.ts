@@ -49,16 +49,29 @@ export interface Project {
   highlight?: string
   tech: string[]
   /** Forma decorativa del panel visual. */
-  motif: 'radar' | 'ledger' | 'map' | 'network'
+  motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio'
+  /** Se muestra en la sección de proyectos de la página de inicio. */
+  featured?: boolean
   repo?: string
   demo?: string
 }
 
 /*
  * TODO (Yesid): completa tecnologías, enlaces y detalles reales de cada
- * proyecto. Los tres primeros se redactaron solo a partir de su nombre.
+ * proyecto. Los cuatro primeros se redactaron solo a partir de su nombre.
+ * El orden de esta lista es el orden en que se muestran.
  */
 export const PROJECTS: Project[] = [
+  {
+    id: 'imagenes-ecommerce',
+    title: 'Imágenes de producto con IA',
+    kicker: 'IA generativa · E-commerce',
+    description:
+      'Generación de imágenes de producto para tiendas en línea: a partir de una foto base se crean fondos, escenas y variaciones listas para el catálogo, sin sesiones de fotografía.',
+    tech: [],
+    motif: 'studio',
+    featured: true,
+  },
   {
     id: 'radar-ofertas',
     title: 'Radar de ofertas',
@@ -67,6 +80,7 @@ export const PROJECTS: Project[] = [
       'Sistema que rastrea ofertas y las reúne en un solo lugar para encontrar oportunidades a tiempo, sin revisar sitio por sitio.',
     tech: [],
     motif: 'radar',
+    featured: true,
   },
   {
     id: 'radicacion-ips',
@@ -95,5 +109,8 @@ export const PROJECTS: Project[] = [
     highlight: '91.4% de precisión',
     tech: ['Python', 'PyTorch', 'ResNet-18'],
     motif: 'network',
+    featured: true,
   },
 ]
+
+export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured)

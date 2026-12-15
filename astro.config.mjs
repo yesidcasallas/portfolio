@@ -2,8 +2,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Dominio canónico. yesidcasallas.com y .org deberían redirigir (301) aquí.
+// Dominio canónico. Los demás dominios redirigen (301) aquí: ver vercel.json.
 export default defineConfig({
-  site: 'https://www.yesidcasallas.online',
+  site: 'https://yesidcasallas.com',
+  // URLs sin barra final: /proyectos (Vercel sirve proyectos.html gracias a cleanUrls)
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [sitemap()],
 });

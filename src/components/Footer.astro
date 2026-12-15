@@ -4,9 +4,9 @@ import { SITE, SOCIALS } from '../data/site'
 const year = new Date().getFullYear()
 
 const links = [
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/#contacto', label: 'Contacto' },
 ]
 ---
 
@@ -47,7 +47,7 @@ const links = [
     <div class="footer__bottom">
       <p>© {year} Yesid Casallas</p>
       <p>Hecho con Astro</p>
-      <a class="footer__top-link" href="#inicio">
+      <a class="footer__top-link" href="#top">
         Volver arriba
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />
