@@ -26,7 +26,7 @@ Sitio personal construido con [Astro](https://astro.build) y TypeScript. Es est�
 - **Estilos compartidos (botones, pills, animaciones):** `src/styles/global.css`.
 - **Secciones:** `src/components/`.
 - **Dominio canónico:** `site` en `astro.config.mjs` (`https://yesidcasallas.com`). Los dominios `.online` y `www.yesidcasallas.com` redirigen con 301 desde `vercel.json`. El sitemap se genera en el build.
-- **Páginas:** `src/pages/` (`/`, `/proyectos` y `/blog`). Los proyectos marcados con `featured` aparecen en el inicio; todos aparecen en `/proyectos`.
+- **Páginas:** `src/pages/` (`/`, `/proyectos` y `/blog`). Los proyectos solo se muestran en `/proyectos` (se editan en `src/data/site.ts`).
 
 ## Blog
 
