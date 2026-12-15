@@ -3,12 +3,13 @@ import { GITHUB_URL } from '../data/site'
 import { cleanPath } from '../scripts/paths'
 
 const links = [
+  { href: '/', label: 'Inicio' },
   { href: '/proyectos', label: 'Proyectos' },
   { href: '/blog', label: 'Blog' },
 ]
 
 const path = cleanPath(Astro.url.pathname)
-const isCurrent = (href: string) => href === path || path.startsWith(`${href}/`)
+const isCurrent = (href: string) => href === path || (href !== '/' && path.startsWith(`${href}/`))
 ---
 
 <header class="nav" data-nav>
