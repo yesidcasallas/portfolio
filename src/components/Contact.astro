@@ -1,0 +1,328 @@
+---
+import { SITE, SOCIALS, LINKEDIN_URL } from '../data/site'
+
+const email = SITE.email
+---
+
+<section id="contacto" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact__head">
+      <p class="label">Contacto</p>
+      <span class="contact__stickers" aria-hidden="true" data-reveal="scale" data-delay="240">
+        <span class="sticker sticker--dot"></span>
+        <span class="sticker sticker--tile"></span>
+      </span>
+    </div>
+
+    <h2 id="contact-title" class="contact__title" data-reveal="lines">
+      <span class="line"><span>Construyamos</span></span>
+      <span class="line"><span class="accent">algo juntos</span></span>
+    </h2>
+
+    <div class="contact__grid">
+      <div class="contact__intro">
+        <p class="lead" data-reveal data-delay="120">
+          Estoy abierto a nuevas oportunidades, proyectos freelance o simplemente una buena
+          conversación sobre tecnología.
+        </p>
+
+        <div class="contact__cta" data-reveal data-delay="220">
+          {
+            email ? (
+              <a class="contact__primary contact__primary--email" href={`mailto:${email}`}>
+                <span class="contact__primary-text">{email}</span>
+                <svg class="contact__primary-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+            ) : (
+              <a class="contact__primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                <span class="contact__primary-text">Escríbeme por LinkedIn</span>
+                <svg class="contact__primary-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+                <span class="visually-hidden"> (se abre en otra pestaña)</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <ul role="list" class="contact__socials" data-reveal="fade" data-delay="200">
+        {
+          SOCIALS.map((s, i) => (
+            <li style={`--i:${i}`}>
+              <a class="social" href={s.href} target="_blank" rel="noopener noreferrer">
+                <span class="social__label">{s.label}</span>
+                <span class="social__detail label">{s.detail}</span>
+                <span class="social__arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </span>
+                <span class="visually-hidden"> (se abre en otra pestaña)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Cabecera ---------- */
+  .contact__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 56px;
+    margin-bottom: var(--space-6);
+  }
+
+  .contact__stickers { display: flex; align-items: center; gap: var(--space-3); }
+  .sticker {
+    display: block;
+    border: var(--border-w) solid var(--night);
+    border-bottom-width: var(--border-depth);
+  }
+  .sticker--dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+  .sticker--tile {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-btn);
+    background: var(--accent);
+    transform: rotate(12deg);
+  }
+  :global([data-theme='dark']) .contact__stickers { display: none; }
+
+  /* ---------- Titular de póster ----------
+     "Construyamos" (12 caracteres) es la palabra más larga.
+     light · Nunito 900 ≈ 0.62em/car − 0.02em de tracking → ≈ 7.2em
+             10.5vw: 360px → 37.8px ≈ 272px (caja de 320px)
+                     768px → 80.6px ≈ 580px (caja de 691px)
+                     1440px → tope 8.5rem = 136px ≈ 979px (caja de 1200px)
+     dark  · Inter ≈ 0.56em/car − 0.035em de tracking → ≈ 6.3em
+             11.5vw: 360px → 41.4px ≈ 261px · 768px → 88px ≈ 556px
+                     1440px → tope 9rem = 144px ≈ 907px (caja de 1078px) */
+  .contact__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 10.5vw, 8.5rem);
+    font-weight: var(--w-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--ink);
+  }
+  /* Más aire bajo cada línea para que la máscara no corte y/g/j */
+  .contact__title :global(.line) { padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .contact__title :global(.line > span) { white-space: nowrap; }
+  .contact__title .accent { color: var(--accent-ink); }
+
+  :global([data-theme='dark']) .contact__title {
+    font-size: clamp(2.5rem, 11.5vw, 9rem);
+    line-height: 0.95;
+  }
+  :global([data-theme='dark']) .contact__title :global(.line) { padding-bottom: 0.15em; margin-bottom: -0.15em; }
+  :global([data-theme='dark']) .contact__title .accent { color: var(--muted); }
+
+  /* ---------- Rejilla ---------- */
+  .contact__grid {
+    display: grid;
+    gap: var(--space-12);
+    margin-top: clamp(40px, 6vw, 80px);
+  }
+  @media (min-width: 960px) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(48px, 6vw, 96px);
+      align-items: start;
+    }
+  }
+
+  /* ---------- Enlace principal ---------- */
+  /* El tamaño del enlace se mide contra su columna, no contra el viewport */
+  .contact__intro { container-type: inline-size; }
+  .contact__cta { margin-top: var(--space-8); }
+
+  .contact__primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 48px;
+    padding-bottom: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 0.9rem + 2.6vw, 2.75rem);
+    font-size: clamp(1.375rem, 7.5cqi, 2.75rem);
+    font-weight: var(--w-heading);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* Un correo no se puede partir: ~30 caracteres + flecha ≈ 18em.
+     5cqi → columna de 320px: 17px ≈ 306px · 464px: 23px ≈ 418px · 691px: 34.5px ≈ 622px */
+  .contact__primary--email {
+    font-size: clamp(1.0625rem, 4.4vw, 2.25rem);
+    font-size: clamp(1.0625rem, 5cqi, 2.25rem);
+  }
+
+  .contact__primary::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--border-depth);
+    border-radius: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+  :global([data-theme='dark']) .contact__primary::after { height: 1px; border-radius: 0; background: currentColor; }
+
+  .contact__primary:hover::after,
+  .contact__primary:focus-visible::after { animation: underline-sweep var(--dur-slow) var(--ease-glide); }
+
+  @keyframes underline-sweep {
+    0% { transform: scaleX(1); transform-origin: right center; }
+    45% { transform: scaleX(0); transform-origin: right center; }
+    46% { transform: scaleX(0); transform-origin: left center; }
+    100% { transform: scaleX(1); transform-origin: left center; }
+  }
+
+  .contact__primary-arrow {
+    flex: none;
+    width: 0.85em;
+    height: 0.85em;
+    transition: transform var(--dur-base) var(--ease-glide);
+  }
+  .contact__primary:hover .contact__primary-arrow,
+  .contact__primary:focus-visible .contact__primary-arrow { transform: translate(0.12em, -0.12em); }
+
+  :global([data-theme='dark']) .contact__primary { letter-spacing: -0.02em; }
+  :global([data-theme='dark']) .contact__primary-arrow { stroke-width: 1.4; }
+
+  /* ---------- Redes: filas a todo lo ancho ---------- */
+  .contact__socials { position: relative; }
+  .contact__socials li { position: relative; }
+
+  .contact__socials li::before,
+  .contact__socials li:last-child::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 2px dotted var(--border-strong);
+    transform-origin: left center;
+  }
+  .contact__socials li::before { top: 0; }
+  .contact__socials li:last-child::after { bottom: 0; }
+
+  :global([data-theme='dark']) .contact__socials li::before,
+  :global([data-theme='dark']) .contact__socials li:last-child::after {
+    border-top: 1px solid var(--border);
+  }
+
+  /* Las reglas se dibujan una tras otra al revelar la lista */
+  :global(.js) .contact__socials[data-reveal] li::before,
+  :global(.js) .contact__socials[data-reveal] li:last-child::after {
+    transform: scaleX(0);
+    transition: transform var(--dur-slow) var(--ease-glide);
+    transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 120ms);
+  }
+  :global(.js) .contact__socials[data-reveal] li:last-child::after {
+    transition-delay: calc(var(--delay, 0ms) + (var(--i, 0) + 1) * 120ms);
+  }
+  :global(.js .contact__socials[data-reveal].is-in) li::before,
+  :global(.js .contact__socials[data-reveal].is-in) li:last-child::after {
+    transform: none;
+  }
+
+  .social {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'label arrow'
+      'detail arrow';
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: 2px;
+    min-height: 72px;
+    padding-block: var(--space-4);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  @media (min-width: 640px) {
+    .social {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: 'label detail arrow';
+      column-gap: var(--space-6);
+      min-height: 88px;
+    }
+  }
+
+  .social__label {
+    grid-area: label;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+    font-weight: var(--w-heading);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    transition: transform var(--dur-base) var(--ease-glide), color var(--dur-fast) ease;
+  }
+  .social__detail { grid-area: detail; }
+
+  .social__arrow {
+    grid-area: arrow;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: var(--border-w) solid var(--border);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-btn);
+    color: var(--ink);
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-pop);
+  }
+  .social__arrow svg { transition: transform var(--dur-base) var(--ease-glide); }
+
+  .social:hover .social__arrow svg,
+  .social:focus-visible .social__arrow svg { transform: translate(3px, -3px); }
+
+  /* light: el botón-sticker se rellena de verde */
+  :global([data-theme='light']) .social:hover .social__arrow,
+  :global([data-theme='light']) .social:focus-visible .social__arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    border-bottom-color: var(--accent-ink);
+    color: var(--on-accent);
+    transform: rotate(-6deg);
+  }
+
+  /* dark: editorial, sin caja; la etiqueta se desliza */
+  :global([data-theme='dark']) .social__arrow {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    justify-items: end;
+  }
+  :global([data-theme='dark']) .social__arrow svg { stroke-width: 1.4; }
+  :global([data-theme='dark']) .social:hover .social__label,
+  :global([data-theme='dark']) .social:focus-visible .social__label { transform: translateX(14px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .contact__socials[data-reveal] li::before,
+    :global(.js) .contact__socials[data-reveal] li:last-child::after { transform: none; }
+  }
+</style>

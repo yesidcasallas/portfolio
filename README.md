@@ -1,4 +1,35 @@
-# React + TypeScript + Vite
+# Portafolio — Yesid Casallas
 
+Sitio personal construido con [Astro](https://astro.build) y TypeScript. Es estático: no usa React ni otro framework en el cliente, solo unos scripts pequeños para el tema, el menú móvil y las animaciones.
 
-### Git init 🤦‍♂️
+## Requisitos
+
+- Node.js **26.15.0 LTS**: la versión está fijada en `.nvmrc`, `.node-version` y `engines` de `package.json`. Con [fnm](https://github.com/Schniz/fnm): `fnm install 26.15.0` y luego `fnm use` (lee `.node-version`).
+- pnpm 11
+
+## Comandos
+
+| Comando        | Qué hace                                                  |
+| -------------- | --------------------------------------------------------- |
+| `pnpm install` | Instala dependencias                                      |
+| `pnpm dev`     | Servidor de desarrollo en `http://localhost:4321`         |
+| `pnpm check`   | Revisión de tipos (`astro check`)                         |
+| `pnpm build`   | Revisión de tipos + build de producción en `dist/`        |
+| `pnpm preview` | Sirve `dist/` localmente                                  |
+
+`pnpm-workspace.yaml` autoriza los scripts de instalación de `esbuild` y `sharp`, que pnpm 11 bloquea por defecto.
+
+## Dónde editar
+
+- **Textos, proyectos, habilidades y redes:** `src/data/site.ts`. El correo de contacto (`SITE.email`) se muestra solo cuando tiene valor.
+- **Colores, tipografías y radios de cada tema:** `src/styles/tokens.css`.
+- **Estilos compartidos (botones, pills, animaciones):** `src/styles/global.css`.
+- **Secciones:** `src/components/`.
+- **Dominio canónico:** `site` en `astro.config.mjs`. El sitemap se genera en el build.
+
+## Temas
+
+- **Claro:** estilo "storybook": blanco, tipografía redonda (Nunito), verde de marca y componentes tipo sticker.
+- **Oscuro:** editorial monocromo: negro, Inter en pesos ligeros, esquinas rectas, botones píldora y un fondo líquido iridiscente solo en el hero.
+
+El tema inicial sigue la preferencia del sistema; el botón de la barra lo cambia y lo guarda en `localStorage`. Todas las animaciones respetan `prefers-reduced-motion`.

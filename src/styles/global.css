@@ -1,0 +1,271 @@
+@import './tokens.css';
+
+/* ================================================================
+   RESET + BASE
+================================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--w-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+h1, h2, h3, h4 { color: var(--ink); text-wrap: balance; overflow-wrap: normal; }
+p { text-wrap: pretty; }
+strong { color: var(--ink); font-weight: var(--w-strong); }
+
+::selection { background: var(--selection-bg); color: var(--selection-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: var(--w-strong);
+  text-decoration: none;
+  border-radius: var(--radius-btn);
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) ease;
+}
+.skip-link:focus-visible { transform: none; }
+
+/* ================================================================
+   LAYOUT
+================================================================ */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section-gap); }
+
+/* ================================================================
+   TYPOGRAPHY PRIMITIVES
+================================================================ */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-label);
+  font-weight: var(--w-label);
+  text-transform: var(--label-transform);
+  letter-spacing: var(--label-tracking);
+  color: var(--muted);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--w-heading);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink);
+}
+
+.section-title .accent { color: var(--accent-ink); }
+
+[data-theme='dark'] .section-title { line-height: 1.02; }
+[data-theme='dark'] .section-title .accent { color: var(--muted); }
+
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--text);
+  max-width: 34em;
+}
+
+/* ================================================================
+   BUTTONS
+   light: sticker 12px con borde inferior grueso
+   dark : píldora fantasma 75px con borde 30% blanco
+================================================================ */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: var(--border);
+  --btn-depth: var(--btn-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 11px 24px;
+  border: var(--border-w) solid var(--btn-border);
+  border-bottom-width: var(--border-depth);
+  border-bottom-color: var(--btn-depth);
+  border-radius: var(--radius-btn);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--w-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: var(--label-transform);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-pop),
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    letter-spacing var(--dur-base) var(--ease-glide);
+}
+
+.btn__icon { transition: transform var(--dur-base) var(--ease-glide); }
+.btn:hover .btn__icon { transform: translateX(4px); }
+
+[data-theme='light'] .btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--on-accent);
+  --btn-border: var(--accent);
+  --btn-depth: #46a302;
+}
+[data-theme='light'] .btn--primary:hover { --btn-bg: #61e002; }
+
+[data-theme='light'] .btn--ghost {
+  --btn-fg: var(--link);
+  --btn-border: var(--border);
+  --btn-depth: var(--border);
+}
+[data-theme='light'] .btn--ghost:hover { --btn-bg: var(--surface-2); }
+
+[data-theme='light'] .btn:active {
+  transform: translateY(2px);
+  border-bottom-width: var(--border-w);
+  margin-bottom: 2px;
+}
+
+[data-theme='dark'] .btn {
+  padding: 11px 33px;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+  --btn-fg: #fff;
+  --btn-border: rgba(255, 255, 255, 0.3);
+}
+[data-theme='dark'] .btn--primary {
+  --btn-bg: #fff;
+  --btn-fg: #000;
+  --btn-border: #fff;
+}
+[data-theme='dark'] .btn:hover { letter-spacing: 0.02em; --btn-border: #fff; }
+[data-theme='dark'] .btn--primary:hover { --btn-bg: transparent; --btn-fg: #fff; }
+
+/* ================================================================
+   PILLS / TAGS
+================================================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-caption);
+  font-weight: var(--w-label);
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+[data-theme='light'] .pill { letter-spacing: 0.02em; }
+
+.pill--accent { background: var(--tint); border-color: transparent; color: var(--on-accent); }
+[data-theme='dark'] .pill--accent { background: #fff; color: #000; }
+
+/* ================================================================
+   DOTTED DIVIDER — se "dibuja" al entrar en pantalla
+================================================================ */
+.divider {
+  height: 0;
+  border: 0;
+  border-top: 2px dotted var(--border-strong);
+  transform-origin: left center;
+}
+[data-theme='dark'] .divider { border-top-width: 1px; }
+
+/* ================================================================
+   REVEAL — solo se oculta cuando hay JS (html.js)
+================================================================ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity var(--dur-base) var(--ease-glide),
+    transform var(--dur-slow) var(--ease-glide);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal='fade'] { transform: none; }
+.js [data-reveal='scale'] { transform: scale(0.94); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Divisor que se dibuja */
+.js .divider[data-reveal] { opacity: 1; transform: scaleX(0); }
+.js .divider[data-reveal].is-in { transform: scaleX(1); }
+
+/* Línea de póster: el texto sube desde una máscara */
+/* Recorta solo en vertical: con tracking negativo la última letra sobresale de su caja */
+.line { display: block; overflow-x: visible; overflow-y: clip; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.line > span { display: inline-block; }
+.js [data-reveal='lines'] { opacity: 1; transform: none; }
+.js [data-reveal='lines'] .line > span {
+  transform: translateY(110%);
+  transition: transform var(--dur-slow) var(--ease-glide);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+}
+.js [data-reveal='lines'].is-in .line > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal] .line > span,
+  .js .divider[data-reveal] { opacity: 1; transform: none; }
+}

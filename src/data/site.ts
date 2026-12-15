@@ -1,0 +1,99 @@
+/* ================================================================
+   Contenido del sitio — edita aquí textos, enlaces y proyectos.
+================================================================ */
+
+export const SITE = {
+  name: 'Yesid Casallas',
+  role: 'Desarrollador FullStack',
+  location: 'Bogotá, Colombia',
+  description:
+    'Portafolio de Yesid Casallas, desarrollador FullStack en Bogotá. Aplicaciones web con React, Node.js, Next.js, Docker y bases de datos SQL/NoSQL.',
+  /** Correo de contacto. Mientras sea null, la sección de contacto no lo muestra. */
+  email: null as string | null,
+  available: true,
+} as const
+
+export interface Social {
+  label: string
+  detail: string
+  href: string
+}
+
+export const SOCIALS: Social[] = [
+  { label: 'LinkedIn', detail: 'Profesional', href: 'https://www.linkedin.com/in/yesidcasallas/' },
+  { label: 'GitHub', detail: 'Código', href: 'https://github.com/yesidcasallas/' },
+  { label: 'X', detail: '@yesidcasallasx', href: 'https://x.com/yesidcasallasx' },
+]
+
+export const GITHUB_URL = 'https://github.com/yesidcasallas/'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/yesidcasallas/'
+
+export interface SkillGroup {
+  category: string
+  items: string[]
+}
+
+export const SKILLS: SkillGroup[] = [
+  { category: 'Frontend', items: ['React', 'Next.js', 'Astro', 'TypeScript', 'CSS'] },
+  { category: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'GraphQL', 'Python'] },
+  { category: 'Datos', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'] },
+  { category: 'DevOps', items: ['Docker', 'Git', 'Linux', 'CI/CD'] },
+]
+
+export interface Project {
+  id: string
+  title: string
+  kicker: string
+  description: string
+  /** Etiqueta corta destacada (estado o métrica). */
+  highlight?: string
+  tech: string[]
+  /** Forma decorativa del panel visual. */
+  motif: 'radar' | 'ledger' | 'map' | 'network'
+  repo?: string
+  demo?: string
+}
+
+/*
+ * TODO (Yesid): completa tecnologías, enlaces y detalles reales de cada
+ * proyecto. Los tres primeros se redactaron solo a partir de su nombre.
+ */
+export const PROJECTS: Project[] = [
+  {
+    id: 'radar-ofertas',
+    title: 'Radar de ofertas',
+    kicker: 'Monitoreo · Automatización',
+    description:
+      'Sistema que rastrea ofertas y las reúne en un solo lugar para encontrar oportunidades a tiempo, sin revisar sitio por sitio.',
+    tech: [],
+    motif: 'radar',
+  },
+  {
+    id: 'radicacion-ips',
+    title: 'Radicación y auditoría para IPS',
+    kicker: 'Salud · Sistema interno',
+    description:
+      'Plataforma para que las IPS radiquen sus cuentas y lleven la auditoría de cada una, con trazabilidad del proceso de principio a fin.',
+    tech: [],
+    motif: 'ledger',
+  },
+  {
+    id: 'geovisor',
+    title: 'Geovisor',
+    kicker: 'Mapas · Datos geográficos',
+    description:
+      'Visor web de información geográfica para consultar capas y datos espaciales sobre un mapa interactivo.',
+    tech: [],
+    motif: 'map',
+  },
+  {
+    id: 'deteccion-ia',
+    title: 'Detección de cáncer de pulmón',
+    kicker: 'Machine Learning · Visión',
+    description:
+      'Modelo CNN basado en ResNet-18, entrenado con imágenes de tomografía para clasificar tejido pulmonar como normal, benigno o maligno.',
+    highlight: '91.4% de precisión',
+    tech: ['Python', 'PyTorch', 'ResNet-18'],
+    motif: 'network',
+  },
+]
