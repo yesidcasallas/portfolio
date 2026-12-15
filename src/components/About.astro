@@ -1,0 +1,305 @@
+---
+import { Picture } from 'astro:assets'
+import photo from '../assets/user.webp'
+import { SITE, SKILLS } from '../data/site'
+---
+
+<section id="sobre-mi" class="section about" aria-labelledby="about-title">
+  <div class="about__inner container">
+    <!-- Foto -->
+    <div class="about__media" data-reveal="scale">
+      <figure class="about__frame">
+        <div class="about__photo">
+          <Picture
+            src={photo}
+            alt="Yesid Casallas"
+            width={760}
+            widths={[320, 480, 640, 760]}
+            sizes="(min-width: 1280px) 440px, (min-width: 960px) 34vw, 320px"
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            loading="lazy"
+            decoding="async"
+            class="about__img"
+            pictureAttributes={{ class: 'about__picture' }}
+          />
+        </div>
+        <figcaption class="label about__caption">Bogotá, CO</figcaption>
+      </figure>
+
+      {SITE.available && (
+        <p class="pill about__badge">
+          <span class="about__dot" aria-hidden="true"></span>
+          Disponible<span class="visually-hidden"> para nuevos proyectos</span>
+        </p>
+      )}
+
+      <!-- Sticker decorativo (solo tema claro) -->
+      <svg class="about__sticker" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+        <path
+          d="M32 4l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 42.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z"
+          fill="#ffc800"
+          stroke="#000437"
+          stroke-width="3.5"
+          stroke-linejoin="round"></path>
+        <circle cx="26" cy="28" r="2.6" fill="#000437"></circle>
+        <circle cx="38" cy="28" r="2.6" fill="#000437"></circle>
+        <path d="M26.5 35.5q5.5 4.5 11 0" fill="none" stroke="#000437" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+    </div>
+
+    <!-- Texto -->
+    <div class="about__content">
+      <p class="label" data-reveal="fade">Sobre mí</p>
+      <h2 class="section-title about__title" id="about-title" data-reveal="lines">
+        <span class="line"><span>Código limpio,</span></span>
+        <span class="line"><span class="accent">resultados reales</span></span>
+      </h2>
+
+      <p class="lead about__bio" data-reveal data-delay="120">
+        Soy un desarrollador <strong>FullStack</strong> apasionado por construir soluciones que resuelven
+        problemas reales. Me especializo en crear aplicaciones web escalables con experiencias de usuario
+        excepcionales, desde el diseño hasta el despliegue.
+      </p>
+
+      <h3 class="visually-hidden">Habilidades</h3>
+      <dl class="skills">
+        {SKILLS.map((group, i) => (
+          <div class="skills__row" data-reveal data-delay={String(160 + i * 90)}>
+            <dt class="label skills__cat">{group.category}</dt>
+            <dd class="skills__dd">
+              <ul role="list" class="skills__items">
+                {group.items.map((item) => <li class="pill skills__pill">{item}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- Layout ---------- */
+  .about__inner {
+    display: grid;
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .about__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+      gap: clamp(48px, 6vw, 96px);
+    }
+  }
+
+  /* ---------- Foto ---------- */
+  .about__media {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    justify-self: start;
+  }
+  @media (min-width: 600px) {
+    .about__media { max-width: 360px; }
+  }
+  @media (min-width: 960px) {
+    .about__media { max-width: 440px; justify-self: stretch; }
+  }
+
+  .about__frame {
+    position: relative;
+    margin: 0;
+  }
+
+  .about__photo {
+    overflow: hidden;
+    border-radius: var(--radius-img);
+  }
+
+  :global(.about__picture) { display: block; }
+
+  .about__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1202 / 1600;
+    object-fit: cover;
+    filter: var(--photo-filter);
+    transition:
+      filter var(--dur-slow) var(--ease-glide),
+      scale var(--dur-slow) var(--ease-glide);
+  }
+
+  .about__caption {
+    display: flex;
+    margin-top: var(--space-3);
+  }
+
+  /* Insignia "Disponible" */
+  .about__badge {
+    position: absolute;
+    top: var(--space-4);
+    right: calc(var(--space-3) * -1);
+    z-index: 2;
+    background: var(--surface);
+  }
+
+  .about__dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+  .about__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+  }
+
+  .about__sticker {
+    position: absolute;
+    left: calc(var(--space-4) * -1);
+    bottom: var(--space-12);
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    rotate: -12deg;
+    pointer-events: none;
+  }
+
+  /* LIGHT — tarjeta sticker estilo polaroid, inclinada */
+  :global([data-theme='light']) .about__frame {
+    padding: var(--space-3) var(--space-3) var(--space-2);
+    background: var(--surface);
+    border: var(--border-w) solid var(--border);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-img);
+    rotate: -2deg;
+    transition: rotate var(--dur-base) var(--ease-pop);
+  }
+  :global([data-theme='light']) .about__photo { border-radius: calc(var(--radius-img) - 6px); }
+  :global([data-theme='light']) .about__caption {
+    justify-content: center;
+    color: var(--ink);
+  }
+  :global([data-theme='light']) .about__badge {
+    rotate: 4deg;
+    border-bottom-width: var(--border-depth);
+  }
+
+  /* DARK — esquinas rectas, línea fina, gris que se tiñe al pasar el cursor */
+  :global([data-theme='dark']) .about__photo {
+    border: 1px solid var(--border);
+  }
+  :global([data-theme='dark']) .about__badge {
+    top: var(--space-3);
+    right: var(--space-3);
+    background: var(--bg);
+    border-color: var(--border-strong);
+    font-weight: var(--w-body);
+  }
+  :global([data-theme='dark']) .about__sticker { display: none; }
+  :global([data-theme='dark']) .about__media:hover .about__img {
+    filter: grayscale(0.35) contrast(1.05);
+  }
+
+  @media (hover: hover) {
+    :global([data-theme='dark']) .about__media:hover .about__img { scale: 1.03; }
+  }
+
+  /* ---------- Texto ---------- */
+  .about__content {
+    display: grid;
+    justify-items: start;
+    text-align: left;
+  }
+
+  /* "resultados reales" cabe en una línea en la columna de 60% a 1440px */
+  .about__title {
+    margin-top: var(--space-4);
+    font-size: clamp(2.5rem, 1.6rem + 3.2vw, 3.75rem);
+  }
+
+  .about__bio {
+    margin-top: var(--space-6);
+  }
+
+  /* ---------- Habilidades ---------- */
+  .skills {
+    width: 100%;
+    margin-top: var(--space-10);
+  }
+
+  .skills__row {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-top: 2px dotted var(--border-strong);
+  }
+  .skills__row:last-child { border-bottom: 2px dotted var(--border-strong); }
+
+  @media (min-width: 520px) {
+    .skills__row {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-4);
+    }
+  }
+
+  .skills__dd { margin: 0; }
+
+  .skills__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  :global([data-theme='light']) .skills__cat { color: var(--ink); }
+  :global([data-theme='light']) .skills__pill {
+    background: var(--surface);
+    border-bottom-width: var(--border-depth);
+    transition: rotate var(--dur-fast) var(--ease-pop), border-color var(--dur-fast) ease;
+  }
+  :global([data-theme='light']) .skills__pill:hover {
+    rotate: -3deg;
+    border-color: var(--accent-2);
+  }
+
+  :global([data-theme='dark']) .skills__row { border-top: 1px solid var(--border); }
+  :global([data-theme='dark']) .skills__row:last-child { border-bottom: 1px solid var(--border); }
+  :global([data-theme='dark']) .skills__pill {
+    font-weight: var(--w-body);
+    color: var(--text);
+    transition: border-color var(--dur-base) var(--ease-glide), color var(--dur-base) var(--ease-glide);
+  }
+  :global([data-theme='dark']) .skills__pill:hover { border-color: #fff; color: #fff; }
+
+  /* ---------- Movimiento (solo sin reduced motion) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      :global([data-theme='light']) .about__media:hover .about__frame {
+        animation: about-wiggle 0.7s var(--ease-pop);
+      }
+    }
+    .about__dot::after { animation: about-ping 2.4s var(--ease-glide) infinite; }
+  }
+
+  @keyframes about-wiggle {
+    0% { rotate: -2deg; }
+    30% { rotate: 1.5deg; }
+    60% { rotate: -3.5deg; }
+    100% { rotate: -2deg; }
+  }
+
+  @keyframes about-ping {
+    0% { opacity: 0.6; scale: 1; }
+    80%, 100% { opacity: 0; scale: 2.6; }
+  }
+</style>

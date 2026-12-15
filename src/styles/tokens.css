@@ -1,0 +1,169 @@
+/* ================================================================
+   DESIGN TOKENS
+   Un solo marcado, dos personalidades:
+   · light → "storybook": papel blanco, tipografía redonda, verde,
+             botones tipo sticker con borde grueso.
+   · dark  → "editorial": monocromo negro, tipografía ligera enorme,
+             esquinas rectas, botones píldora y un fondo líquido
+             iridiscente solo detrás del hero.
+   Los componentes SOLO deben usar estas variables.
+================================================================ */
+
+:root {
+  /* Movimiento (compartido) */
+  --ease-glide: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.8s;
+  --dur-slow: 1.25s;
+
+  /* Espaciado (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --section-gap: clamp(80px, 12vw, 152px);
+  --gutter: clamp(20px, 5vw, 48px);
+  --nav-height: 72px;
+
+  /* Escala tipográfica fluida (tamaños base; cada tema ajusta pesos) */
+  --fs-caption: 0.8125rem;   /* 13px */
+  --fs-label: 0.8125rem;     /* 13px */
+  --fs-body: 1.0625rem;      /* 17px */
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-h2: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --fs-poster: clamp(3.5rem, 1rem + 11vw, 11rem);
+}
+
+/* ---------------------------------------------------------------
+   LIGHT — storybook
+   Colores de marca: #58cc02 (verde), #1cb0f6 (azul), #000437 (tinta).
+   Verde y azul puros no alcanzan AA como texto sobre blanco
+   (2.1:1 y 2.4:1), así que se usan como relleno/decoración y el
+   texto usa variantes más oscuras.
+--------------------------------------------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --tint: #d7ffb8;            /* lavado verde suave */
+
+  --ink: #4b4b4b;             /* titulares neutros, texto fuerte (8.7:1) */
+  --text: #6b6b6b;            /* cuerpo (5.3:1) */
+  --muted: #6b6b6b;
+
+  --accent: #58cc02;          /* relleno de marca */
+  --accent-ink: #46a302;      /* titulares verdes grandes (3.2:1, texto grande) */
+  --accent-2: #1cb0f6;        /* azul decorativo / bordes */
+  --link: #0b7bbd;            /* enlaces y acciones secundarias (4.6:1) */
+  --on-accent: #000437;       /* texto sobre verde (9.4:1) */
+  --night: #000437;
+
+  --border: #e5e5e5;
+  --border-strong: #afafaf;
+  --border-w: 2px;
+  --border-depth: 4px;        /* "sticker": borde inferior más grueso */
+
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-pill: 12px;
+  --radius-img: 16px;
+
+  --font-display: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --w-display: 900;
+  --w-heading: 800;
+  --w-body: 500;
+  --w-strong: 800;
+  --tracking-display: -0.02em;
+  --leading-display: 1.02;
+  --leading-body: 1.55;
+  --label-transform: uppercase;
+  --label-tracking: 0.053em;
+  --w-label: 800;
+
+  --container: 1200px;
+
+  --footer-bg: #58cc02;
+  --footer-ink: #000437;
+  --footer-muted: #1f3d00;
+
+  --focus: #1cb0f6;
+  --photo-filter: none;
+  --selection-bg: #d7ffb8;
+  --selection-ink: #000437;
+}
+
+/* ---------------------------------------------------------------
+   DARK — editorial monocromo
+   #6d6d6d sobre negro queda en 4.1:1, así que el texto atenuado
+   usa #9a9a9a (7.5:1).
+--------------------------------------------------------------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #0d0d0d;
+  --tint: #181818;
+
+  --ink: #ffffff;
+  --text: #d9d9d9;
+  --muted: #9a9a9a;
+
+  --accent: #ffffff;
+  --accent-ink: #ffffff;
+  --accent-2: #9a9a9a;
+  --link: #ffffff;
+  --on-accent: #000000;
+  --night: #000000;
+
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --border-w: 1px;
+  --border-depth: 1px;
+
+  --radius-card: 0px;
+  --radius-btn: 75px;
+  --radius-pill: 75px;
+  --radius-img: 0px;
+
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --w-display: 400;
+  --w-heading: 300;
+  --w-body: 400;
+  --w-strong: 500;
+  --tracking-display: -0.035em;
+  --leading-display: 0.92;
+  --leading-body: 1.58;
+  --label-transform: uppercase;
+  --label-tracking: 0.08em;
+  --w-label: 400;
+
+  --container: 1078px;
+
+  --footer-bg: #000000;
+  --footer-ink: #ffffff;
+  --footer-muted: #9a9a9a;
+
+  --focus: #ffffff;
+  --photo-filter: grayscale(1) contrast(1.05);
+  --selection-bg: #ffffff;
+  --selection-ink: #000000;
+
+  /* Atmósfera iridiscente — solo para el fondo del hero */
+  --iris-1: rgb(160, 224, 171);
+  --iris-2: rgb(255, 172, 46);
+  --iris-3: rgb(165, 45, 37);
+}

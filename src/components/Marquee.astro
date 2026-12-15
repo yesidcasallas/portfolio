@@ -1,0 +1,233 @@
+---
+import { SKILLS } from '../data/site'
+
+const items = SKILLS.flatMap((group) => group.items)
+---
+
+<div class="marquee" data-marquee>
+  <div class="divider" data-reveal aria-hidden="true"></div>
+
+  <div class="marquee__band">
+    <div class="marquee__viewport">
+      <div class="marquee__track">
+        <ul class="marquee__list" role="list" aria-label="Tecnologías">
+          {items.map((item) => (
+            <li class="marquee__item">
+              <span class="marquee__word">{item}</span>
+              <span class="marquee__sep" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+        <!-- Copia para el bucle continuo: invisible para lectores de pantalla -->
+        <ul class="marquee__list marquee__list--clone" role="list" aria-hidden="true">
+          {items.map((item) => (
+            <li class="marquee__item">
+              <span class="marquee__word">{item}</span>
+              <span class="marquee__sep"></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <button class="marquee__toggle" type="button" aria-pressed="false" data-marquee-toggle>
+      <span class="visually-hidden">Pausar animación de tecnologías</span>
+      <svg class="marquee__icon marquee__icon--pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <rect x="3" y="2" width="3.5" height="12" rx="1.2"></rect>
+        <rect x="9.5" y="2" width="3.5" height="12" rx="1.2"></rect>
+      </svg>
+      <svg class="marquee__icon marquee__icon--play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M4 2.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L5.2 1.9A.8.8 0 0 0 4 2.6Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="divider" data-reveal aria-hidden="true"></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-marquee-toggle]')
+    toggle?.addEventListener('click', () => {
+      const paused = toggle.getAttribute('aria-pressed') !== 'true'
+      toggle.setAttribute('aria-pressed', String(paused))
+      root.classList.toggle('is-paused', paused)
+    })
+  })
+</script>
+
+<style>
+  /* ================================================================
+     BASE (compartida)
+  ================================================================ */
+  .marquee {
+    --gap: var(--space-6);
+    --marquee-dur: 55s;
+    position: relative;
+  }
+
+  .marquee__band {
+    position: relative;
+    padding-block: var(--space-6);
+  }
+
+  .marquee__viewport { overflow-x: clip; }
+
+  /* Desvanece los bordes; a la derecha deja espacio limpio para el botón de pausa */
+  :global(.js) .marquee__viewport {
+    --fade-end: calc(var(--gutter) + 44px + var(--space-6));
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--space-12), #000 calc(100% - var(--fade-end) - var(--space-16)), transparent calc(100% - var(--fade-end)));
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--space-12), #000 calc(100% - var(--fade-end) - var(--space-16)), transparent calc(100% - var(--fade-end)));
+  }
+
+  /* Dos copias idénticas (cada una con su hueco final) → -50% es un bucle exacto */
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll var(--marquee-dur) linear infinite;
+  }
+
+  /* Pausa al pasar el cursor por la cinta o al enfocar con teclado */
+  .marquee__viewport:hover .marquee__track,
+  .marquee__viewport:focus-within .marquee__track,
+  .marquee:has(.marquee__toggle:focus-visible) .marquee__track,
+  .marquee.is-paused .marquee__track { animation-play-state: paused; }
+
+  .marquee__list {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--gap);
+    padding: 0;
+    padding-inline-end: var(--gap);
+    margin: 0;
+    list-style: none;
+  }
+
+  .marquee__item {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+  }
+
+  .marquee__word {
+    font-family: var(--font-display);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .marquee__sep { line-height: 1; }
+
+  /* ---------- Botón de pausa (WCAG 2.2.2) ---------- */
+  .marquee__toggle {
+    position: absolute;
+    top: 50%;
+    right: var(--gutter);
+    translate: 0 -50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--ink);
+    background: var(--bg);
+    border: var(--border-w) solid var(--border);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-btn);
+    transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+  }
+  :global(.js) .marquee__toggle { display: inline-flex; }
+
+  .marquee__icon { fill: currentColor; }
+  .marquee__icon--play { display: none; }
+  .marquee__toggle[aria-pressed='true'] .marquee__icon--pause { display: none; }
+  .marquee__toggle[aria-pressed='true'] .marquee__icon--play { display: block; }
+
+  /* ================================================================
+     LIGHT — stickers con separadores ✦
+  ================================================================ */
+  :global([data-theme='light']) .marquee__word {
+    padding: 8px 18px;
+    background: var(--surface);
+    border: var(--border-w) solid var(--border);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-pill);
+    font-size: 1.0625rem;
+    font-weight: var(--w-heading);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+  :global([data-theme='light']) .marquee__item:nth-child(3n + 2) .marquee__word {
+    background: var(--tint);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  :global([data-theme='light']) .marquee__item:nth-child(3n) .marquee__word {
+    border-color: var(--accent-2);
+  }
+  :global([data-theme='light']) .marquee__sep::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 1.25rem;
+  }
+  :global([data-theme='light']) .marquee__toggle:hover { background: var(--surface-2); }
+
+  /* ================================================================
+     DARK — palabras póster en Inter 300 con "—"
+  ================================================================ */
+  :global([data-theme='dark']) .marquee {
+    --gap: clamp(20px, 2.6vw, 44px);
+    --marquee-dur: 90s;
+  }
+  :global([data-theme='dark']) .marquee__band { padding-block: var(--space-8); }
+
+  :global([data-theme='dark']) .marquee .divider {
+    border-top-style: solid;
+    border-top-width: 1px;
+    border-top-color: var(--border-strong);
+  }
+
+  :global([data-theme='dark']) .marquee__word {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+  }
+  :global([data-theme='dark']) .marquee__sep::before {
+    content: '—';
+    color: var(--muted);
+    font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+    font-weight: 200;
+  }
+  :global([data-theme='dark']) .marquee__toggle {
+    border-color: var(--border-strong);
+    border-radius: 50%;
+  }
+  :global([data-theme='dark']) .marquee__toggle:hover { border-color: var(--ink); }
+
+  /* ================================================================
+     KEYFRAMES + MOVIMIENTO REDUCIDO
+  ================================================================ */
+  @keyframes marquee-scroll {
+    to { transform: translateX(-50%); }
+  }
+
+  /* Sin animación: la lista se envuelve en varias filas y la copia desaparece */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      display: block;
+      width: auto;
+      animation: none;
+    }
+    .marquee__list {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: var(--space-3);
+      padding-inline: var(--gutter);
+    }
+    .marquee__list--clone,
+    :global(.js) .marquee__toggle { display: none; }
+    .marquee__item:last-child .marquee__sep { display: none; }
+  }
+</style>

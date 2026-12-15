@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/nunito'
+import '@fontsource-variable/inter'
+import '../styles/global.css'
+import { SITE, SOCIALS } from '../data/site'
+import photo from '../assets/user.webp'
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+}
+
+const {
+  title = `${SITE.name} | ${SITE.role}`,
+  description = SITE.description,
+  noindex = false,
+} = Astro.props
+
+const site = Astro.site ?? new URL('https://www.yesidcasallas.online')
+const canonical = new URL(Astro.url.pathname, site).href
+const imageUrl = new URL(photo.src, site).href
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: site.href,
+  image: imageUrl,
+  jobTitle: SITE.role,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
+  sameAs: SOCIALS.map((s) => s.href),
+  knowsAbout: ['React', 'Node.js', 'Next.js', 'Astro', 'TypeScript', 'Docker', 'PostgreSQL', 'MongoDB', 'Python'],
+}
+---
+
+<!doctype html>
+<html lang="es-CO" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Tema antes del primer pintado: evita el parpadeo -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement
+        root.classList.add('js')
+        var theme
+        try { theme = localStorage.getItem('yc-theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        root.setAttribute('data-theme', theme)
+      })()
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="icon" type="image/svg+xml" href="/code.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={`Foto de ${SITE.name}`} />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@yesidcasallasx" />
+    <meta name="twitter:creator" content="@yesidcasallasx" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <slot />
+
+    <script>
+      import { initReveal } from '../scripts/reveal'
+      initReveal()
+    </script>
+  </body>
+</html>

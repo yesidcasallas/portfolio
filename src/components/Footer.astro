@@ -1,0 +1,268 @@
+---
+import { SITE, SOCIALS } from '../data/site'
+
+const year = new Date().getFullYear()
+
+const links = [
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#contacto', label: 'Contacto' },
+]
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="footer__name">{SITE.name}</p>
+        <p class="footer__role">{SITE.role} · {SITE.location}</p>
+      </div>
+
+      <nav class="footer__col" aria-labelledby="footer-nav-title">
+        <p class="label footer__heading" id="footer-nav-title">Navegación</p>
+        <ul role="list">
+          {links.map((l) => <li><a class="footer__link" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="label footer__heading" id="footer-social-title">Redes</p>
+        <ul role="list" aria-labelledby="footer-social-title">
+          {
+            SOCIALS.map((s) => (
+              <li>
+                <a class="footer__link" href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                  <span class="visually-hidden"> (se abre en otra pestaña)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider footer__rule" data-reveal />
+
+    <div class="footer__bottom">
+      <p>© {year} Yesid Casallas</p>
+      <p>Hecho con Astro</p>
+      <a class="footer__top-link" href="#inicio">
+        Volver arriba
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Logotipo de póster: decorativo (el nombre ya está arriba) -->
+    <div class="footer__mark" aria-hidden="true">
+      <span class="footer__mark-text">{SITE.name}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: clip;
+    padding-top: clamp(48px, 8vw, 96px);
+    padding-bottom: var(--space-12);
+    background: var(--footer-bg);
+    color: var(--footer-muted);
+  }
+
+  /* light: banda verde a sangre. Se reasignan los tokens de texto para que
+     todo lo que vive dentro use tinta (9.4:1) o verde oscuro (5.8:1) sobre #58cc02. */
+  :global([data-theme='light']) .footer {
+    --ink: var(--footer-ink);
+    --text: var(--footer-ink);
+    --muted: var(--footer-muted);
+    --link: var(--footer-ink);
+    --border: var(--footer-ink);
+    --border-strong: var(--footer-ink);
+    --focus: var(--footer-ink);
+  }
+
+  /* dark: negro con filete superior */
+  :global([data-theme='dark']) .footer {
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+  }
+
+  /* ---------- Columnas ---------- */
+  .footer__top {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10) var(--space-6);
+  }
+  .footer__brand { grid-column: 1 / -1; }
+
+  @media (min-width: 768px) {
+    .footer__top { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+    .footer__brand { grid-column: auto; }
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: var(--w-display);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--footer-ink);
+  }
+  .footer__role {
+    margin-top: var(--space-2);
+    font-weight: var(--w-strong);
+    color: var(--footer-muted);
+  }
+
+  .footer__heading {
+    display: flex;
+    margin-bottom: var(--space-2);
+    color: var(--footer-muted);
+  }
+
+  .footer__link,
+  .footer__top-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    color: var(--footer-ink);
+    font-weight: var(--w-strong);
+    text-decoration: none;
+  }
+  .footer__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--dur-base) var(--ease-glide);
+  }
+  .footer__link:hover::after,
+  .footer__link:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+
+  /* ---------- Regla + fila inferior ---------- */
+  .footer__rule { margin-block: clamp(40px, 6vw, 64px) var(--space-6); }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-8);
+    font-size: 0.9375rem;
+    font-weight: var(--w-strong);
+    color: var(--footer-muted);
+  }
+  .footer__bottom p { min-height: 44px; display: flex; align-items: center; }
+
+  .footer__top-link {
+    padding: 0 var(--space-4);
+    border: var(--border-w) solid var(--footer-ink);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-btn);
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-pop);
+  }
+  .footer__top-link svg { transition: transform var(--dur-base) var(--ease-glide); }
+  .footer__top-link:hover svg,
+  .footer__top-link:focus-visible svg { transform: translateY(-3px); }
+
+  :global([data-theme='light']) .footer__top-link:hover {
+    background: var(--footer-ink);
+    color: var(--footer-bg);
+  }
+  :global([data-theme='light']) .footer__top-link:active { transform: translateY(2px); }
+
+  /* ---------- dark: columnas compactas de 12px ---------- */
+  :global([data-theme='dark']) .footer__name {
+    font-size: 0.75rem;
+    font-weight: var(--w-strong);
+    letter-spacing: 0;
+    line-height: 1.6;
+  }
+  :global([data-theme='dark']) .footer__role {
+    margin-top: 0;
+    font-weight: var(--w-body);
+  }
+  :global([data-theme='dark']) .footer__heading { font-size: 0.75rem; }
+  :global([data-theme='dark']) .footer__link,
+  :global([data-theme='dark']) .footer__top-link {
+    color: var(--footer-muted);
+    font-weight: var(--w-body);
+    transition: color var(--dur-fast) ease;
+  }
+  :global([data-theme='dark']) .footer__link::after { height: 1px; bottom: 12px; }
+  :global([data-theme='dark']) .footer__link:hover,
+  :global([data-theme='dark']) .footer__link:focus-visible,
+  :global([data-theme='dark']) .footer__top-link:hover,
+  :global([data-theme='dark']) .footer__top-link:focus-visible { color: var(--footer-ink); }
+  :global([data-theme='dark']) .footer__bottom {
+    justify-content: flex-start;
+    font-size: 0.75rem;
+    font-weight: var(--w-body);
+  }
+  :global([data-theme='dark']) .footer__top-link {
+    padding: 0;
+    border: 0;
+    margin-left: auto;
+  }
+  :global([data-theme='dark']) .footer__top-link svg { width: 14px; height: 14px; stroke-width: 1.6; }
+
+  /* ---------- Logotipo de póster ----------
+     Se mide contra el ancho del contenedor (cqi), no del viewport.
+     "Yesid Casallas" (14 car.):
+       light · Nunito 900 ≤ 0.62em/car − 0.03em → ≤ 8.3em × 11cqi ≈ 91% del ancho
+       dark  · Inter 300  ≤ 0.56em/car − 0.04em → ≤ 7.3em × 13.5cqi ≈ 98% (medido ~6.9em → ~87%)
+     El pie lleva overflow: clip como red de seguridad. */
+  .footer__mark {
+    container-type: inline-size;
+    margin-top: clamp(40px, 7vw, 88px);
+    overflow: clip;
+  }
+  .footer__mark-text {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 9vw;
+    font-size: 11cqi;
+    font-weight: var(--w-display);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--footer-ink);
+  }
+  :global([data-theme='dark']) .footer__mark-text {
+    font-size: 11vw;
+    font-size: 13.5cqi;
+    font-weight: var(--w-heading);
+    letter-spacing: -0.04em;
+  }
+
+  /* Sube desde una máscara mientras entra en pantalla. Sin soporte o con
+     movimiento reducido se queda visible y quieto. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer__mark { view-timeline: --footer-mark block; }
+      .footer__mark-text {
+        animation: footer-rise 1ms linear both;
+        animation-timeline: --footer-mark;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes footer-rise {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+</style>
