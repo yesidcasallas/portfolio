@@ -10,12 +10,21 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  /** 'article' en los artículos del blog. */
+  type?: 'website' | 'article'
+  publishedTime?: Date
+  modifiedTime?: Date
+  tags?: string[]
 }
 
 const {
   title = `${SITE.name} | ${SITE.role}`,
   description = SITE.description,
   noindex = false,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  tags = [],
 } = Astro.props
 
 const site = Astro.site ?? new URL('https://yesidcasallas.com')
@@ -28,7 +37,12 @@ const jsonLd = {
   name: SITE.name,
   url: site.href,
   image: imageUrl,
-  jobTitle: SITE.role,
+  jobTitle: [SITE.role, SITE.degree],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'degree',
+    name: 'Ingeniería de Sistemas',
+  },
   address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   sameAs: SOCIALS.map((s) => s.href),
   knowsAbout: ['React', 'Node.js', 'Next.js', 'Astro', 'TypeScript', 'Docker', 'PostgreSQL', 'MongoDB', 'Python'],
@@ -67,9 +81,14 @@ const jsonLd = {
 
     <link rel="icon" type="image/svg+xml" href="/code.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`Blog de ${SITE.name}`} href={new URL('/rss.xml', site).href} />
 
     <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+    {type === 'article' && <meta property="article:author" content={SITE.name} />}
+    {type === 'article' && tags.map((t) => <meta property="article:tag" content={t} />)}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

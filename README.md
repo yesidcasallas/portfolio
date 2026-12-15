@@ -26,7 +26,28 @@ Sitio personal construido con [Astro](https://astro.build) y TypeScript. Es est�
 - **Estilos compartidos (botones, pills, animaciones):** `src/styles/global.css`.
 - **Secciones:** `src/components/`.
 - **Dominio canónico:** `site` en `astro.config.mjs` (`https://yesidcasallas.com`). Los dominios `.online` y `www.yesidcasallas.com` redirigen con 301 desde `vercel.json`. El sitemap se genera en el build.
-- **Páginas:** `src/pages/` (`/` y `/proyectos`). Los proyectos marcados con `featured` aparecen en el inicio; todos aparecen en `/proyectos`.
+- **Páginas:** `src/pages/` (`/`, `/proyectos` y `/blog`). Los proyectos solo se muestran en `/proyectos` (se editan en `src/data/site.ts`).
+
+## Blog
+
+Cada artículo es un archivo Markdown en `src/content/blog/`. El nombre del archivo es la URL:
+`mi-articulo.md` → `https://yesidcasallas.com/blog/mi-articulo`.
+
+```md
+---
+title: 'Título del artículo'
+description: 'Resumen de 120–160 caracteres para la lista, Google y redes.'
+pubDate: 2026-12-14
+updatedDate: 2026-12-20   # opcional
+tags: ['Astro', 'SEO']    # opcional
+draft: true               # opcional: se ve en `pnpm dev` pero no se publica
+---
+
+Contenido en Markdown. Los bloques de código se resaltan solos.
+```
+
+Se generan automáticamente la lista en `/blog`, el feed `/rss.xml`, el sitemap y los datos
+estructurados (`BlogPosting`). El esquema está en `src/content.config.ts`.
 
 ## Temas
 

@@ -5,9 +5,11 @@
 export const SITE = {
   name: 'Yesid Casallas',
   role: 'Desarrollador FullStack',
+  /** Título profesional. Se muestra en «Sobre mí» y en los datos para Google. */
+  degree: 'Ingeniero de Sistemas',
   location: 'Bogotá, Colombia',
   description:
-    'Portafolio de Yesid Casallas, desarrollador FullStack en Bogotá. Aplicaciones web con React, Node.js, Next.js, Docker y bases de datos SQL/NoSQL.',
+    'Portafolio de Yesid Casallas, ingeniero de sistemas y desarrollador FullStack en Bogotá. Aplicaciones web con React, Node.js, Next.js, Docker y bases de datos SQL/NoSQL.',
   /** Correo de contacto. Mientras sea null, la sección de contacto no lo muestra. */
   email: null as string | null,
   available: true,
@@ -50,8 +52,6 @@ export interface Project {
   tech: string[]
   /** Forma decorativa del panel visual. */
   motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio'
-  /** Se muestra en la sección de proyectos de la página de inicio. */
-  featured?: boolean
   repo?: string
   demo?: string
 }
@@ -70,7 +70,6 @@ export const PROJECTS: Project[] = [
       'Generación de imágenes de producto para tiendas en línea: a partir de una foto base se crean fondos, escenas y variaciones listas para el catálogo, sin sesiones de fotografía.',
     tech: [],
     motif: 'studio',
-    featured: true,
   },
   {
     id: 'radar-ofertas',
@@ -80,7 +79,6 @@ export const PROJECTS: Project[] = [
       'Sistema que rastrea ofertas y las reúne en un solo lugar para encontrar oportunidades a tiempo, sin revisar sitio por sitio.',
     tech: [],
     motif: 'radar',
-    featured: true,
   },
   {
     id: 'radicacion-ips',
@@ -109,8 +107,5 @@ export const PROJECTS: Project[] = [
     highlight: '91.4% de precisión',
     tech: ['Python', 'PyTorch', 'ResNet-18'],
     motif: 'network',
-    featured: true,
   },
 ]
-
-export const FEATURED_PROJECTS = PROJECTS.filter((p) => p.featured)

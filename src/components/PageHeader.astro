@@ -1,0 +1,76 @@
+---
+/**
+ * Encabezado de páginas internas: migas de pan + título póster + entrada.
+ * Lo usan /proyectos y /blog. El slot por defecto va junto a la entrada (p. ej. un contador).
+ */
+interface Crumb {
+  label: string
+  href?: string
+}
+
+interface Props {
+  title: string
+  lead?: string
+  crumbs: Crumb[]
+  id?: string
+}
+
+const { title, lead, crumbs, id = 'page-title' } = Astro.props
+---
+
+<section class="page-head" aria-labelledby={id}>
+  <div class="container">
+    <nav class="crumbs label" aria-label="Ruta de navegación" data-reveal="fade">
+      <ol role="list">
+        {crumbs.map((c) => (
+          <li aria-current={c.href ? undefined : 'page'}>
+            {c.href ? <a href={c.href}>{c.label}</a> : c.label}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <h1 class="page-title" id={id} data-reveal="lines">
+      <span class="line"><span>{title}</span></span>
+    </h1>
+
+    {(lead || Astro.slots.has('default')) && (
+      <div class="page-head__foot" data-reveal data-delay="200">
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-top: calc(var(--nav-height) + clamp(40px, 8vw, 96px));
+  }
+
+
+  /* Título póster: palabras de hasta ~9 letras caben en 320px con margen */
+  .page-title {
+    margin-top: var(--space-6);
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 1rem + 11vw, 10rem);
+    font-weight: var(--w-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--accent-ink);
+  }
+  :global([data-theme='dark']) .page-title {
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 0.95;
+  }
+
+  .page-head__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+</style>
