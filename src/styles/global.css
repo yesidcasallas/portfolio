@@ -227,6 +227,140 @@ strong { color: var(--ink); font-weight: var(--w-strong); }
 [data-theme='dark'] .divider { border-top-width: 1px; }
 
 /* ================================================================
+   MIGAS DE PAN
+================================================================ */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-right: var(--space-2);
+  color: var(--muted);
+}
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 12px;
+}
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.crumbs [aria-current='page'] { color: var(--ink); }
+
+/* ================================================================
+   PROSE — cuerpo de los artículos (Markdown)
+================================================================ */
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+.prose > * + * { margin-top: 1.25em; }
+
+.prose h2,
+.prose h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: var(--tracking-display);
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+.prose h2 {
+  margin-top: 2.2em;
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: var(--w-heading);
+  line-height: 1.15;
+}
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: var(--w-heading);
+  line-height: 1.25;
+}
+[data-theme='dark'] .prose h2 { font-weight: 300; }
+[data-theme='dark'] .prose h3 { font-weight: 400; }
+.prose h2 + *,
+.prose h3 + * { margin-top: 0.75em; }
+.prose h2 + h3 { margin-top: 1.1em; }
+
+.prose a {
+  color: var(--link);
+  font-weight: var(--w-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+[data-theme='dark'] .prose a { text-decoration-thickness: 1px; }
+.prose a:hover { text-decoration-thickness: 3px; }
+
+.prose ul,
+.prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 0.4em; }
+.prose li::marker { color: var(--accent-ink); font-weight: var(--w-strong); }
+[data-theme='dark'] .prose li::marker { color: var(--muted); }
+
+.prose blockquote {
+  padding: var(--space-4) var(--space-6);
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  color: var(--ink);
+}
+[data-theme='dark'] .prose blockquote { border-left: 1px solid var(--ink); background: transparent; }
+
+.prose hr {
+  border: 0;
+  border-top: 2px dotted var(--border-strong);
+  margin-block: 2.5em;
+}
+
+.prose img {
+  border-radius: var(--radius-img);
+  border: var(--border-w) solid var(--border);
+}
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.4em;
+  font-size: 0.9em;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-wrap: break-word;
+}
+
+.prose pre {
+  padding: var(--space-6);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  border: var(--border-w) solid var(--border);
+  border-bottom-width: var(--border-depth);
+  border-radius: var(--radius-card);
+}
+.prose pre .line {
+  /* Shiki usa .line; anula la máscara de animación global del mismo nombre */
+  display: inline;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+.prose code { font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace; font-variant-ligatures: none; }
+
+/* Resaltado Shiki con dos temas (defaultColor: false) */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+.astro-code span { background-color: transparent; }
+
+/* ================================================================
    REVEAL — solo se oculta cuando hay JS (html.js)
 ================================================================ */
 .js [data-reveal] {

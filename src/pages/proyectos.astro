@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
 import Nav from '../components/Nav.astro'
+import PageHeader from '../components/PageHeader.astro'
 import ProjectList from '../components/ProjectList.astro'
 import Footer from '../components/Footer.astro'
 import { PROJECTS, GITHUB_URL, SITE } from '../data/site'
@@ -52,28 +53,13 @@ const breadcrumbs = {
 
   <Nav />
   <main id="main">
-    <section class="page-head" aria-labelledby="page-title">
-      <div class="container">
-        <nav class="crumbs label" aria-label="Ruta de navegación" data-reveal="fade">
-          <ol role="list">
-            <li><a href="/">Inicio</a></li>
-            <li aria-current="page">Proyectos</li>
-          </ol>
-        </nav>
-
-        <h1 class="page-title" id="page-title" data-reveal="lines">
-          <span class="line"><span>Proyectos</span></span>
-        </h1>
-
-        <div class="page-head__foot" data-reveal data-delay="200">
-          <p class="lead">
-            Lo que he construido: productos web, herramientas internas y modelos de machine learning,
-            desde la interfaz hasta la infraestructura.
-          </p>
-          <p class="pill pill--accent">{PROJECTS.length} proyectos</p>
-        </div>
-      </div>
-    </section>
+    <PageHeader
+      title="Proyectos"
+      crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Proyectos' }]}
+      lead="Lo que he construido: productos web, herramientas internas y modelos de machine learning, desde la interfaz hasta la infraestructura."
+    >
+      <p class="pill pill--accent">{PROJECTS.length} proyectos</p>
+    </PageHeader>
 
     <section class="section page-list" aria-label="Lista de proyectos">
       <div class="container">
@@ -102,54 +88,6 @@ const breadcrumbs = {
 </Base>
 
 <style>
-  .page-head {
-    padding-top: calc(var(--nav-height) + clamp(40px, 8vw, 96px));
-  }
-
-  .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    padding: 0;
-  }
-  .crumbs li + li::before {
-    content: '/';
-    margin-right: var(--space-2);
-    color: var(--muted);
-  }
-  .crumbs a {
-    color: var(--muted);
-    text-decoration: none;
-    padding-block: 12px;
-  }
-  .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-  .crumbs [aria-current='page'] { color: var(--ink); }
-
-  /* Título póster: "Proyectos" (9 letras) cabe en 320px con margen */
-  .page-title {
-    margin-top: var(--space-6);
-    font-family: var(--font-display);
-    font-size: clamp(3.25rem, 1rem + 11vw, 10rem);
-    font-weight: var(--w-display);
-    line-height: var(--leading-display);
-    letter-spacing: var(--tracking-display);
-    color: var(--accent-ink);
-  }
-  :global([data-theme='dark']) .page-title {
-    font-weight: 300;
-    color: var(--ink);
-    line-height: 0.95;
-  }
-
-  .page-head__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-6);
-    margin-top: var(--space-8);
-  }
-
   .page-list { padding-top: clamp(24px, 4vw, 48px); }
   /* La lista trae su propio margen superior pensado para ir bajo un título */
   .page-list :global(.projects__list) { margin-top: 0; }

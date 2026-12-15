@@ -1,0 +1,201 @@
+---
+import Base from '../../layouts/Base.astro'
+import Nav from '../../components/Nav.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import Footer from '../../components/Footer.astro'
+import { SITE } from '../../data/site'
+import { getPosts, readingTime, formatDate, isoDate } from '../../lib/blog'
+
+const posts = await getPosts()
+
+const title = `Blog | ${SITE.name}`
+const description =
+  'Artículos de Yesid Casallas sobre desarrollo web FullStack: React, Astro, Node.js, rendimiento, accesibilidad, SEO y lo que aprendo construyendo productos.'
+
+const site = Astro.site ?? new URL('https://yesidcasallas.com')
+const blogUrl = new URL('/blog', site).href
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Blog de ${SITE.name}`,
+  url: blogUrl,
+  description,
+  inLanguage: 'es-CO',
+  author: { '@type': 'Person', name: SITE.name, url: site.href },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    description: p.data.description,
+    datePublished: p.data.pubDate.toISOString(),
+    url: new URL(`/blog/${p.id}`, site).href,
+  })),
+}
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: blogUrl },
+  ],
+}
+---
+
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+  <Nav />
+  <main id="main">
+    <PageHeader
+      title="Blog"
+      crumbs={[{ label: 'Inicio', href: '/' }, { label: 'Blog' }]}
+      lead="Notas sobre lo que construyo y aprendo: desarrollo web, rendimiento, accesibilidad y las decisiones detrás de cada proyecto."
+    >
+      <a class="btn btn--ghost blog-rss" href="/rss.xml">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 11a8 8 0 0 1 8 8M5 4a15 15 0 0 1 15 15" />
+          <circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+        RSS
+      </a>
+    </PageHeader>
+
+    <section class="section blog-list" aria-label="Artículos">
+      <div class="container">
+        {posts.length === 0 ? (
+          <p class="lead blog-empty">Pronto publicaré el primer artículo.</p>
+        ) : (
+          <ol role="list" class="posts">
+            {posts.map((post, i) => (
+              <li class="post-row">
+                {i > 0 && <hr class="divider" data-reveal />}
+                <article class="post-row__inner" data-reveal>
+                  <div class="post-row__meta label">
+                    <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{readingTime(post.body)} min de lectura</span>
+                  </div>
+
+                  <div class="post-row__body">
+                    <h2 class="post-row__title">
+                      <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                    </h2>
+                    <p class="post-row__desc">{post.data.description}</p>
+
+                    {post.data.tags.length > 0 && (
+                      <ul role="list" class="post-row__tags" aria-label="Etiquetas">
+                        {post.data.tags.map((t) => <li class="pill">{t}</li>)}
+                      </ul>
+                    )}
+
+                    <span class="post-row__more" aria-hidden="true">
+                      Leer artículo <span class="post-row__arrow">→</span>
+                    </span>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .blog-rss { min-height: 44px; }
+
+  .blog-list { padding-top: clamp(24px, 4vw, 48px); }
+
+  .posts { padding: 0; }
+
+  .post-row .divider { margin-block: clamp(32px, 5vw, 56px); }
+
+  .post-row__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .post-row__inner {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+    .post-row__meta { padding-top: 0.6em; flex-direction: column; gap: var(--space-1); }
+    .post-row__meta > [aria-hidden] { display: none; }
+  }
+
+  .post-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .post-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+    font-weight: var(--w-heading);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-display);
+  }
+  :global([data-theme='dark']) .post-row__title { line-height: 1.04; }
+
+  .post-row__title a {
+    display: inline-block;
+    color: var(--ink);
+    text-decoration: none;
+    transition: translate var(--dur-slow) var(--ease-glide), color var(--dur-fast) ease;
+  }
+  /* Toda la fila es clicable */
+  .post-row__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post-row__title a:focus-visible { outline: none; }
+  .post-row__title a:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 8px;
+    border-radius: var(--radius-card);
+  }
+
+  .post-row__desc {
+    margin-top: var(--space-4);
+    max-width: 40em;
+    color: var(--text);
+  }
+
+  .post-row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding: 0;
+  }
+
+  .post-row__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    font-size: 0.9375rem;
+    font-weight: var(--w-label);
+    letter-spacing: var(--label-tracking);
+    text-transform: var(--label-transform);
+    color: var(--link);
+  }
+  :global([data-theme='dark']) .post-row__more { text-transform: none; letter-spacing: 0; }
+
+  .post-row__arrow { transition: translate var(--dur-base) var(--ease-glide); }
+
+  @media (hover: hover) {
+    .post-row__inner:hover .post-row__title a { translate: 8px 0; }
+    .post-row__inner:hover .post-row__arrow { translate: 6px 0; }
+    :global([data-theme='light']) .post-row__inner:hover .post-row__title a { color: var(--accent-ink); }
+  }
+</style>
