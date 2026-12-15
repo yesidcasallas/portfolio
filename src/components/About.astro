@@ -24,7 +24,10 @@ import { SITE, SKILLS } from '../data/site'
             pictureAttributes={{ class: 'about__picture' }}
           />
         </div>
-        <figcaption class="label about__caption">Bogotá, CO</figcaption>
+        <figcaption class="label about__caption">
+          <span>{SITE.degree}</span>
+          <span class="about__place">Bogotá, CO</span>
+        </figcaption>
       </figure>
 
       {SITE.available && (
@@ -57,9 +60,9 @@ import { SITE, SKILLS } from '../data/site'
       </h2>
 
       <p class="lead about__bio" data-reveal data-delay="120">
-        Soy un desarrollador <strong>FullStack</strong> apasionado por construir soluciones que resuelven
-        problemas reales. Me especializo en crear aplicaciones web escalables con experiencias de usuario
-        excepcionales, desde el diseño hasta el despliegue.
+        Soy <strong>{SITE.degree}</strong> y desarrollador <strong>FullStack</strong>, apasionado por
+        construir soluciones que resuelven problemas reales. Me especializo en crear aplicaciones web
+        escalables con experiencias de usuario excepcionales, desde el diseño hasta el despliegue.
       </p>
 
       <h3 class="visually-hidden">Habilidades</h3>
@@ -134,8 +137,11 @@ import { SITE, SKILLS } from '../data/site'
 
   .about__caption {
     display: flex;
+    flex-direction: column;
+    gap: 2px;
     margin-top: var(--space-3);
   }
+  .about__place { color: var(--muted); }
 
   /* Insignia "Disponible" */
   .about__badge {
@@ -186,7 +192,8 @@ import { SITE, SKILLS } from '../data/site'
   }
   :global([data-theme='light']) .about__photo { border-radius: calc(var(--radius-img) - 6px); }
   :global([data-theme='light']) .about__caption {
-    justify-content: center;
+    align-items: center;
+    text-align: center;
     color: var(--ink);
   }
   :global([data-theme='light']) .about__badge {

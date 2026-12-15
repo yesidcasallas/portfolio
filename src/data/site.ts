@@ -5,9 +5,11 @@
 export const SITE = {
   name: 'Yesid Casallas',
   role: 'Desarrollador FullStack',
+  /** Título profesional. Se muestra en «Sobre mí» y en los datos para Google. */
+  degree: 'Ingeniero de Sistemas',
   location: 'Bogotá, Colombia',
   description:
-    'Portafolio de Yesid Casallas, desarrollador FullStack en Bogotá. Aplicaciones web con React, Node.js, Next.js, Docker y bases de datos SQL/NoSQL.',
+    'Portafolio de Yesid Casallas, ingeniero de sistemas y desarrollador FullStack en Bogotá. Aplicaciones web con React, Node.js, Next.js, Docker y bases de datos SQL/NoSQL.',
   /** Correo de contacto. Mientras sea null, la sección de contacto no lo muestra. */
   email: null as string | null,
   available: true,

@@ -37,7 +37,12 @@ const jsonLd = {
   name: SITE.name,
   url: site.href,
   image: imageUrl,
-  jobTitle: SITE.role,
+  jobTitle: [SITE.role, SITE.degree],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'degree',
+    name: 'Ingeniería de Sistemas',
+  },
   address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
   sameAs: SOCIALS.map((s) => s.href),
   knowsAbout: ['React', 'Node.js', 'Next.js', 'Astro', 'TypeScript', 'Docker', 'PostgreSQL', 'MongoDB', 'Python'],
