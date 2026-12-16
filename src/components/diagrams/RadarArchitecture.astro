@@ -20,7 +20,7 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
 
 <figure class="arch" data-reveal="scale">
   <!-- Escritorio -->
-  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 470" aria-hidden="true" focusable="false">
+  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 510" aria-hidden="true" focusable="false">
     <defs>
       <marker id="arch-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path class="arrowhead" d="M0 0L10 5 0 10Z" />
@@ -38,7 +38,8 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
         <text class="t t--pill" x="110" y={p.cy + 5}>{p.name}</text>
       </g>
     ))}
-    <text class="t t--small" x="110" y="440">Planes móviles y fijos</text>
+    <text class="t t--small" x="110" y="438">Fijo y móvil,</text>
+    <text class="t t--small" x="110" y="456">ciberseguridad y cloud</text>
 
     <!-- Servicio Python: arquitectura hexagonal -->
     <polygon class="box box--tint" points={hex(470, 240, 200, true)} />
@@ -84,6 +85,26 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
     <circle class="box box--paper" cx="1150" cy="216" r="16" />
     <path class="box box--paper" d="M1124 268A26 26 0 0 1 1176 268Z" />
     <text class="t t--small" x="1150" y="298">Usuario</text>
+
+    <!-- Python → Telegram -->
+    <path class="flow-line" d="M630 312V424" marker-end="url(#arch-arrow-w)" />
+    <text class="t t--edge t--start" x="642" y="380">avisa</text>
+    <rect class="box box--paper" x="570" y="430" width="120" height="64" rx="14" />
+    <text class="t t--strong" x="630" y="458">Telegram</text>
+    <text class="t t--small" x="630" y="479">alertas</text>
+
+    <!-- PostgreSQL → Power BI -->
+    <path class="flow-line" d="M800 308V424" marker-end="url(#arch-arrow-w)" />
+    <rect class="box box--paper" x="740" y="430" width="120" height="64" rx="14" />
+    <text class="t t--strong" x="800" y="458">Power BI</text>
+    <text class="t t--small" x="800" y="479">informes</text>
+
+    <!-- Next.js → Agente IA -->
+    <path class="flow-line" d="M994 294V424" marker-end="url(#arch-arrow-w)" />
+    <text class="t t--edge t--start" x="1006" y="380">pregunta</text>
+    <rect class="box box--paper" x="924" y="430" width="140" height="64" rx="14" />
+    <text class="t t--strong" x="994" y="458">Agente IA</text>
+    <text class="t t--small" x="994" y="479">chat con LLM</text>
   </svg>
 
   <!-- Móvil -->
@@ -101,7 +122,7 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
         <text class="t t--pill" x={p.x + 50} y={p.y + 23}>{p.name}</text>
       </g>
     ))}
-    <text class="t t--small" x="180" y="160">Planes móviles y fijos</text>
+    <text class="t t--small" x="180" y="160">Fijo, móvil, ciberseguridad y cloud</text>
 
     <path class="flow-line" d="M180 170V190" marker-end="url(#arch-arrow-t)" />
 
@@ -120,6 +141,11 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
     <rect class="port" x="172" y="286" width="16" height="16" rx="4" />
     <rect class="port" x="172" y="418" width="16" height="16" rx="4" />
 
+    <path class="flow-line" d="M56 456V540" marker-end="url(#arch-arrow-t)" />
+    <rect class="box box--paper" x="6" y="546" width="100" height="56" rx="12" />
+    <text class="t t--band-strong" x="56" y="570">Telegram</text>
+    <text class="t t--band" x="56" y="590">alertas</text>
+
     <path class="flow-line" d="M180 527V577" marker-end="url(#arch-arrow-t)" />
     <text class="t t--edge t--start" x="194" y="557">guarda</text>
 
@@ -127,13 +153,22 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
     <ellipse class="box box--db" cx="180" cy="595" rx="60" ry="14" />
     <text class="t t--strong" x="180" y="635">PostgreSQL</text>
     <text class="t t--small" x="180" y="655">ofertas</text>
+    <path class="flow-line" d="M242 630H258" marker-end="url(#arch-arrow-t)" />
+    <rect class="box box--paper" x="264" y="602" width="92" height="56" rx="12" />
+    <text class="t t--band-strong" x="310" y="626">Power BI</text>
+    <text class="t t--band" x="310" y="646">informes</text>
 
     <path class="flow-line" d="M180 681V731" marker-end="url(#arch-arrow-t)" />
     <text class="t t--edge t--start" x="194" y="711">lee</text>
 
-    <rect class="box box--app" x="105" y="737" width="150" height="84" rx="14" />
-    <text class="t t--strong" x="180" y="773">Next.js</text>
-    <text class="t t--small" x="180" y="797">consulta y compara</text>
+    <rect class="box box--app" x="115" y="737" width="130" height="84" rx="14" />
+    <text class="t t--strong" x="180" y="769">Next.js</text>
+    <text class="t t--small" x="180" y="791">consulta</text>
+    <text class="t t--small" x="180" y="809">y compara</text>
+    <path class="flow-line" d="M247 779H258" marker-end="url(#arch-arrow-t)" />
+    <rect class="box box--paper" x="264" y="751" width="92" height="56" rx="12" />
+    <text class="t t--band-strong" x="310" y="775">Agente IA</text>
+    <text class="t t--band" x="310" y="795">LLM</text>
 
     <path class="flow-line" d="M180 823V861" marker-end="url(#arch-arrow-t)" />
 
@@ -146,14 +181,14 @@ const tPills = operators.map((name, i) => ({ name, x: 20 + (i % 3) * 110, y: 44 
   <div class="visually-hidden">
     <p>Diagrama de arquitectura del Radar de ofertas:</p>
     <ol>
-      <li>Fuentes: los sitios de Claro, Movistar, Tigo, Somos, Liwa y otros operadores, con planes móviles y fijos.</li>
+      <li>Fuentes: los sitios de unos 80 operadores de Colombia, como Claro, Movistar, Tigo, Somos y Liwa, en internet fijo y móvil, además de ofertas de ciberseguridad y cloud.</li>
       <li>
         Servicio de extracción en Python con arquitectura hexagonal: un adaptador por operador recoge las ofertas; el
         núcleo contiene el dominio y los casos de uso, y se comunica con el exterior por puertos; un adaptador de
-        PostgreSQL guarda los resultados.
+        PostgreSQL guarda los resultados. Si un sitio cambia o un operador falla, el servicio avisa por Telegram.
       </li>
-      <li>PostgreSQL almacena las ofertas.</li>
-      <li>La aplicación Next.js lee de PostgreSQL para que el usuario consulte y compare las ofertas.</li>
+      <li>PostgreSQL almacena las ofertas; un informe de Power BI se alimenta de esa misma base.</li>
+      <li>La aplicación Next.js lee de PostgreSQL para que el usuario consulte y compare las ofertas, y le pregunta a un agente de IA basado en modelos de lenguaje.</li>
     </ol>
   </div>
 

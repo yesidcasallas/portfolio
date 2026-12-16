@@ -75,11 +75,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'radar-ofertas',
     title: 'Radar de ofertas',
-    kicker: 'Telecomunicaciones · Datos',
+    kicker: 'Telecomunicaciones · Inteligencia competitiva',
     description:
-      'Radar inteligente que reúne las ofertas de los operadores de Colombia, como Claro, Movistar, Tigo, Somos y Liwa, entre otros, en planes móviles y fijos. Extractores en Python con arquitectura hexagonal recogen los datos de cada operador, los guardan en PostgreSQL y una aplicación Next.js permite consultarlos y compararlos en un solo lugar.',
-    highlight: 'Móvil y fijo',
-    tech: ['Next.js', 'Python', 'Arquitectura hexagonal', 'PostgreSQL'],
+      'Plataforma de inteligencia competitiva que recoge automáticamente las ofertas de unos 80 operadores de Colombia, como Claro, Movistar, Tigo, ETB, Somos y Liwa, en internet fijo y móvil para hogares, pymes y empresas, además de ofertas de ciberseguridad y cloud. Extractores en Python con arquitectura hexagonal las guardan en PostgreSQL, y una aplicación Next.js permite analizarlas, compararlas y exportarlas, con un agente de IA y acceso por roles.',
+    highlight: '~80 operadores',
+    tech: ['Next.js', 'Python', 'Arquitectura hexagonal', 'PostgreSQL', 'Docker', 'Power BI'],
     motif: 'radar',
   },
   {
