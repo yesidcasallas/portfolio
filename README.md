@@ -32,13 +32,17 @@ Sitio personal construido con [Astro](https://astro.build) y TypeScript. Es est�
 
 Para que un proyecto tenga su propia página (`/proyectos/<id>`), crea
 `src/content/proyectos/<id>.md`, donde `<id>` es el `id` del proyecto en `src/data/site.ts`.
-Ejemplo: `radar.md` → `https://yesidcasallas.com/proyectos/radar`.
+Ejemplo: `radar-ofertas.md` → `https://yesidcasallas.com/proyectos/radar-ofertas`.
+
+El nombre del archivo es lo que lo une con su proyecto. Si quieres que el archivo se llame
+distinto, indica el proyecto con `proyecto: '<id>'` en el frontmatter. La URL siempre usa el `id`.
 
 El título, el resumen, las tecnologías y la ilustración salen de `site.ts`. En el Markdown va el
 detalle; el bloque `flow` (opcional) arma la sección "Cómo funciona":
 
 ```md
 ---
+diagram: 'radar'   # opcional: diagrama de arquitectura (src/components/diagrams/)
 flow:
   - label: 'Fuentes'
     title: 'Operadores'

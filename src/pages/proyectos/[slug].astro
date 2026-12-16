@@ -1,24 +1,24 @@
 ---
 import type { GetStaticPaths } from 'astro'
-import { getCollection, render, type CollectionEntry } from 'astro:content'
+import { render, type CollectionEntry } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import Nav from '../../components/Nav.astro'
 import Footer from '../../components/Footer.astro'
 import ProjectPanel from '../../components/ProjectPanel.astro'
-import { PROJECTS, SITE, type Project } from '../../data/site'
+import RadarArchitecture from '../../components/diagrams/RadarArchitecture.astro'
+import { SITE, type Project } from '../../data/site'
+import { getProjectPages } from '../../lib/proyectos'
 
 export const getStaticPaths = (async () => {
-  const entries = await getCollection('proyectos')
-  return entries.map((entry) => {
-    const project = PROJECTS.find((p) => p.id === entry.id)
-    if (!project) {
-      throw new Error(
-        `src/content/proyectos/${entry.id}.md no corresponde a ningún proyecto de src/data/site.ts (revisa el id).`,
-      )
-    }
-    return { params: { slug: entry.id }, props: { project, entry } }
-  })
+  const pages = await getProjectPages()
+  return [...pages.values()].map(({ project, entry }) => ({
+    params: { slug: project.id },
+    props: { project, entry },
+  }))
 }) satisfies GetStaticPaths
+
+/** Diagramas disponibles para el campo `diagram` del frontmatter. */
+const DIAGRAMS = { radar: RadarArchitecture }
 
 interface Props {
   project: Project
@@ -27,7 +27,8 @@ interface Props {
 
 const { project, entry } = Astro.props
 const { Content } = await render(entry)
-const { flow } = entry.data
+const { flow, diagram } = entry.data
+const Diagram = diagram ? DIAGRAMS[diagram] : undefined
 
 const site = Astro.site ?? new URL('https://yesidcasallas.com')
 const url = new URL(`/proyectos/${project.id}`, site).href
@@ -112,12 +113,14 @@ const breadcrumbs = {
         <ProjectPanel motif={project.motif} size="wide" delay="200" />
       </div>
 
-      {flow.length > 0 && (
+      {(flow.length > 0 || Diagram) && (
         <section class="section case__flow container" aria-labelledby="flow-title">
           <p class="label" data-reveal="fade">Arquitectura</p>
           <h2 class="section-title case__flow-title" id="flow-title" data-reveal="lines">
             <span class="line"><span>Cómo funciona</span></span>
           </h2>
+          {Diagram && <Diagram />}
+          {flow.length > 0 && (
           <ol role="list" class="flow">
             {flow.map((step, i) => (
               <li class="flow__step" data-reveal data-delay={String(i * 110)}>
@@ -128,6 +131,7 @@ const breadcrumbs = {
               </li>
             ))}
           </ol>
+          )}
         </section>
       )}
 

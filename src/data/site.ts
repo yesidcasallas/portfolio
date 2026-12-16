@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     motif: 'studio',
   },
   {
-    id: 'radar',
+    id: 'radar-ofertas',
     title: 'Radar de ofertas',
     kicker: 'Telecomunicaciones · Datos',
     description:

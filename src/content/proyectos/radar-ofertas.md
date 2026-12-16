@@ -1,4 +1,5 @@
 ---
+diagram: 'radar'
 flow:
   - label: 'Fuentes'
     title: 'Operadores'

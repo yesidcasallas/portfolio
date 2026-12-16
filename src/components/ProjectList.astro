@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content'
 import type { Project } from '../data/site'
+import { getProjectPages } from '../lib/proyectos'
 import ProjectPanel from './ProjectPanel.astro'
 
 interface Props {
@@ -15,7 +15,7 @@ const Title = titleTag
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Proyectos con página propia: los que tienen archivo en src/content/proyectos/. */
-const pages = new Set((await getCollection('proyectos')).map((e) => e.id))
+const pages = await getProjectPages()
 const pageUrl = (p: Project) => (pages.has(p.id) ? `/proyectos/${p.id}` : undefined)
 ---
 

@@ -4,8 +4,8 @@ import Nav from '../../components/Nav.astro'
 import PageHeader from '../../components/PageHeader.astro'
 import ProjectList from '../../components/ProjectList.astro'
 import Footer from '../../components/Footer.astro'
-import { getCollection } from 'astro:content'
 import { PROJECTS, GITHUB_URL, SITE } from '../../data/site'
+import { getProjectPages } from '../../lib/proyectos'
 
 const title = `Proyectos | ${SITE.name}`
 const description =
@@ -13,7 +13,7 @@ const description =
 
 const site = Astro.site ?? new URL('https://yesidcasallas.com')
 const pageUrl = new URL('/proyectos', site).href
-const detailPages = new Set((await getCollection('proyectos')).map((e) => e.id))
+const detailPages = await getProjectPages()
 
 const itemList = {
   '@context': 'https://schema.org',
