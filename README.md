@@ -26,7 +26,31 @@ Sitio personal construido con [Astro](https://astro.build) y TypeScript. Es est�
 - **Estilos compartidos (botones, pills, animaciones):** `src/styles/global.css`.
 - **Secciones:** `src/components/`.
 - **Dominio canónico:** `site` en `astro.config.mjs` (`https://yesidcasallas.com`). Los dominios `.online` y `www.yesidcasallas.com` redirigen con 301 desde `vercel.json`. El sitemap se genera en el build.
-- **Páginas:** `src/pages/` (`/`, `/proyectos` y `/blog`). Los proyectos solo se muestran en `/proyectos` (se editan en `src/data/site.ts`).
+- **Páginas:** `src/pages/` (`/`, `/proyectos` y `/blog`). Los proyectos se editan en `src/data/site.ts` y se muestran en `/proyectos`.
+
+## Página de un proyecto
+
+Para que un proyecto tenga su propia página (`/proyectos/<id>`), crea
+`src/content/proyectos/<id>.md`, donde `<id>` es el `id` del proyecto en `src/data/site.ts`.
+Ejemplo: `radar.md` → `https://yesidcasallas.com/proyectos/radar`.
+
+El título, el resumen, las tecnologías y la ilustración salen de `site.ts`. En el Markdown va el
+detalle; el bloque `flow` (opcional) arma la sección "Cómo funciona":
+
+```md
+---
+flow:
+  - label: 'Fuentes'
+    title: 'Operadores'
+    detail: 'De dónde salen los datos.'
+---
+
+## El problema
+
+Texto en Markdown…
+```
+
+En `/proyectos`, el proyecto enlaza solo a su página en cuanto el archivo existe.
 
 ## Blog
 

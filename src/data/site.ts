@@ -43,6 +43,7 @@ export const SKILLS: SkillGroup[] = [
 ]
 
 export interface Project {
+  /** También es la URL de su página si existe src/content/proyectos/<id>.md */
   id: string
   title: string
   kicker: string
@@ -57,8 +58,8 @@ export interface Project {
 }
 
 /*
- * TODO (Yesid): completa tecnologías, enlaces y detalles reales de cada
- * proyecto. Los cuatro primeros se redactaron solo a partir de su nombre.
+ * TODO (Yesid): completa tecnologías, enlaces y detalles reales de
+ * imágenes con IA, radicación IPS y geovisor (redactados solo a partir del nombre).
  * El orden de esta lista es el orden en que se muestran.
  */
 export const PROJECTS: Project[] = [
@@ -72,12 +73,13 @@ export const PROJECTS: Project[] = [
     motif: 'studio',
   },
   {
-    id: 'radar-ofertas',
+    id: 'radar',
     title: 'Radar de ofertas',
-    kicker: 'Monitoreo · Automatización',
+    kicker: 'Telecomunicaciones · Datos',
     description:
-      'Sistema que rastrea ofertas y las reúne en un solo lugar para encontrar oportunidades a tiempo, sin revisar sitio por sitio.',
-    tech: [],
+      'Radar inteligente que reúne las ofertas de los operadores de Colombia, como Claro, Movistar, Tigo, Somos y Liwa, entre otros, en planes móviles y fijos. Extractores en Python con arquitectura hexagonal recogen los datos de cada operador, los guardan en PostgreSQL y una aplicación Next.js permite consultarlos y compararlos en un solo lugar.',
+    highlight: 'Móvil y fijo',
+    tech: ['Next.js', 'Python', 'Arquitectura hexagonal', 'PostgreSQL'],
     motif: 'radar',
   },
   {

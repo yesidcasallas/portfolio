@@ -1,17 +1,19 @@
 ---
-import Base from '../layouts/Base.astro'
-import Nav from '../components/Nav.astro'
-import PageHeader from '../components/PageHeader.astro'
-import ProjectList from '../components/ProjectList.astro'
-import Footer from '../components/Footer.astro'
-import { PROJECTS, GITHUB_URL, SITE } from '../data/site'
+import Base from '../../layouts/Base.astro'
+import Nav from '../../components/Nav.astro'
+import PageHeader from '../../components/PageHeader.astro'
+import ProjectList from '../../components/ProjectList.astro'
+import Footer from '../../components/Footer.astro'
+import { getCollection } from 'astro:content'
+import { PROJECTS, GITHUB_URL, SITE } from '../../data/site'
 
 const title = `Proyectos | ${SITE.name}`
 const description =
-  'Proyectos de Yesid Casallas, desarrollador FullStack: imágenes de producto con IA para e-commerce, radar de ofertas, radicación y auditoría para IPS, geovisor y detección de cáncer de pulmón con machine learning.'
+  'Proyectos de Yesid Casallas, desarrollador FullStack: imágenes de producto con IA para e-commerce, radar de ofertas de operadores de telecomunicaciones, radicación y auditoría para IPS, geovisor y detección de cáncer de pulmón con machine learning.'
 
 const site = Astro.site ?? new URL('https://yesidcasallas.com')
 const pageUrl = new URL('/proyectos', site).href
+const detailPages = new Set((await getCollection('proyectos')).map((e) => e.id))
 
 const itemList = {
   '@context': 'https://schema.org',
@@ -31,7 +33,11 @@ const itemList = {
         name: p.title,
         description: p.description,
         ...(p.tech.length ? { keywords: p.tech.join(', ') } : {}),
-        ...(p.demo || p.repo ? { url: p.demo ?? p.repo } : {}),
+        ...(detailPages.has(p.id)
+          ? { url: new URL(`/proyectos/${p.id}`, site).href }
+          : p.demo || p.repo
+            ? { url: p.demo ?? p.repo }
+            : {}),
       },
     })),
   },

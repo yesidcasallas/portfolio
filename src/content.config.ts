@@ -20,4 +20,26 @@ const blog = defineCollection({
   }),
 })
 
-export const collections = { blog }
+/**
+ * Páginas de proyecto: un .md por proyecto en src/content/proyectos/.
+ * El nombre del archivo debe ser el `id` del proyecto en src/data/site.ts:
+ * radar.md → /proyectos/radar. Título, resumen y tecnologías salen de site.ts;
+ * aquí va el detalle.
+ */
+const proyectos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/proyectos' }),
+  schema: z.object({
+    /** Pasos del flujo "Cómo funciona", en orden. */
+    flow: z
+      .array(
+        z.object({
+          label: z.string(),
+          title: z.string(),
+          detail: z.string(),
+        }),
+      )
+      .default([]),
+  }),
+})
+
+export const collections = { blog, proyectos }
