@@ -43,6 +43,7 @@ export const SKILLS: SkillGroup[] = [
 ]
 
 export interface Project {
+  /** También es la URL de su página si existe src/content/proyectos/<id>.md */
   id: string
   title: string
   kicker: string
@@ -57,8 +58,8 @@ export interface Project {
 }
 
 /*
- * TODO (Yesid): completa tecnologías, enlaces y detalles reales de cada
- * proyecto. Los cuatro primeros se redactaron solo a partir de su nombre.
+ * TODO (Yesid): completa tecnologías, enlaces y detalles reales de
+ * imágenes con IA, radicación IPS y geovisor (redactados solo a partir del nombre).
  * El orden de esta lista es el orden en que se muestran.
  */
 export const PROJECTS: Project[] = [
@@ -74,10 +75,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'radar-ofertas',
     title: 'Radar de ofertas',
-    kicker: 'Monitoreo · Automatización',
+    kicker: 'Telecomunicaciones · Inteligencia competitiva',
     description:
-      'Sistema que rastrea ofertas y las reúne en un solo lugar para encontrar oportunidades a tiempo, sin revisar sitio por sitio.',
-    tech: [],
+      'Plataforma de inteligencia competitiva que recoge automáticamente las ofertas de unos 80 operadores de Colombia, como Claro, Movistar, Tigo, ETB, Somos y Liwa, en internet fijo y móvil para hogares, pymes y empresas, además de ofertas de ciberseguridad y cloud. Extractores en Python con arquitectura hexagonal las guardan en PostgreSQL, y una aplicación Next.js permite analizarlas, compararlas y exportarlas, con un agente de IA y acceso por roles.',
+    highlight: '~80 operadores',
+    tech: ['Next.js', 'Python', 'Arquitectura hexagonal', 'PostgreSQL', 'Docker', 'Power BI'],
     motif: 'radar',
   },
   {

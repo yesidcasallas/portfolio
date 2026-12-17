@@ -1,0 +1,311 @@
+---
+import type { GetStaticPaths } from 'astro'
+import { render, type CollectionEntry } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Nav from '../../components/Nav.astro'
+import Footer from '../../components/Footer.astro'
+import ProjectPanel from '../../components/ProjectPanel.astro'
+import RadarArchitecture from '../../components/diagrams/RadarArchitecture.astro'
+import { SITE, type Project } from '../../data/site'
+import { getProjectPages } from '../../lib/proyectos'
+
+export const getStaticPaths = (async () => {
+  const pages = await getProjectPages()
+  return [...pages.values()].map(({ project, entry }) => ({
+    params: { slug: project.id },
+    props: { project, entry },
+  }))
+}) satisfies GetStaticPaths
+
+/** Diagramas disponibles para el campo `diagram` del frontmatter. */
+const DIAGRAMS = { radar: RadarArchitecture }
+
+interface Props {
+  project: Project
+  entry: CollectionEntry<'proyectos'>
+}
+
+const { project, entry } = Astro.props
+const { Content } = await render(entry)
+const { flow, diagram } = entry.data
+const Diagram = diagram ? DIAGRAMS[diagram] : undefined
+
+const site = Astro.site ?? new URL('https://yesidcasallas.com')
+const url = new URL(`/proyectos/${project.id}`, site).href
+const listUrl = new URL('/proyectos', site).href
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.description,
+  url,
+  inLanguage: 'es-CO',
+  genre: project.kicker,
+  ...(project.tech.length ? { keywords: project.tech.join(', ') } : {}),
+  ...(project.demo ? { sameAs: project.demo } : {}),
+  author: { '@type': 'Person', name: SITE.name, url: site.href },
+}
+
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: listUrl },
+    { '@type': 'ListItem', position: 3, name: project.title, item: url },
+  ],
+}
+---
+
+<Base title={`${project.title} | Proyectos | ${SITE.name}`} description={project.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+
+  <Nav />
+  <main id="main">
+    <article class="case" aria-labelledby="case-title">
+      <header class="case__head container">
+        <nav class="crumbs label" aria-label="Ruta de navegación" data-reveal="fade">
+          <ol role="list">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/proyectos">Proyectos</a></li>
+            <li aria-current="page">{project.title}</li>
+          </ol>
+        </nav>
+
+        <p class="label case__kicker" data-reveal="fade" data-delay="60">{project.kicker}</p>
+        <h1 class="case__title" id="case-title" data-reveal="lines">
+          <span class="line"><span>{project.title}</span></span>
+        </h1>
+        <p class="lead case__lead" data-reveal data-delay="150">{project.description}</p>
+
+        {(project.highlight || project.tech.length > 0) && (
+          <div class="case__meta" data-reveal data-delay="220">
+            {project.highlight && <p class="pill pill--accent">{project.highlight}</p>}
+            {project.tech.length > 0 && (
+              <ul role="list" class="case__tech" aria-label="Tecnologías">
+                {project.tech.map((t) => <li class="pill">{t}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {(project.demo || project.repo) && (
+          <div class="case__links" data-reveal data-delay="260">
+            {project.demo && (
+              <a class="btn btn--primary" href={project.demo} target="_blank" rel="noopener noreferrer">
+                Ver demo<span class="visually-hidden"> (se abre en otra pestaña)</span>
+                <span class="btn__icon" aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.repo && (
+              <a class="btn btn--ghost" href={project.repo} target="_blank" rel="noopener noreferrer">
+                Código<span class="visually-hidden"> (se abre en otra pestaña)</span>
+                <span class="btn__icon" aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div class="case__visual container">
+        <ProjectPanel motif={project.motif} size="wide" delay="200" />
+      </div>
+
+      {(flow.length > 0 || Diagram) && (
+        <section class="section case__flow container" aria-labelledby="flow-title">
+          <p class="label" data-reveal="fade">Arquitectura</p>
+          <h2 class="section-title case__flow-title" id="flow-title" data-reveal="lines">
+            <span class="line"><span>Cómo funciona</span></span>
+          </h2>
+          {Diagram && <Diagram />}
+          {flow.length > 0 && (
+          <ol role="list" class="flow">
+            {flow.map((step, i) => (
+              <li class="flow__step" data-reveal data-delay={String(i * 110)}>
+                <span class="flow__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <p class="label flow__label">{step.label}</p>
+                <h3 class="flow__title">{step.title}</h3>
+                <p class="flow__detail">{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+          )}
+        </section>
+      )}
+
+      <div class="case__body container">
+        <div class="prose" data-reveal>
+          <Content />
+        </div>
+      </div>
+    </article>
+
+    <nav class="case__end container" aria-label="Más proyectos">
+      <hr class="divider" data-reveal />
+      <div class="case__end-row" data-reveal>
+        <a class="btn btn--ghost" href="/proyectos">
+          <span class="btn__icon" aria-hidden="true">←</span>
+          Todos los proyectos
+        </a>
+        <a class="btn btn--primary" href="/#contacto">
+          ¿Hablamos?
+          <span class="btn__icon" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .case__head {
+    padding-top: calc(var(--nav-height) + clamp(40px, 7vw, 88px));
+  }
+
+  .case__head .crumbs,
+  .case__kicker { display: flex; }
+  .case__kicker { margin-top: var(--space-8); }
+
+  .case__title {
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+    font-weight: var(--w-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    color: var(--accent-ink);
+  }
+  :global([data-theme='dark']) .case__title {
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 0.98;
+  }
+
+  .case__lead {
+    margin-top: var(--space-6);
+    max-width: 40em;
+  }
+
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+  }
+  .case__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+  }
+  :global([data-theme='dark']) .case__meta .pill:not(.pill--accent) { font-weight: var(--w-body); }
+
+  .case__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .case__visual { margin-top: clamp(40px, 6vw, 72px); }
+
+  /* ---------- Cómo funciona ---------- */
+  .case__flow-title { margin-top: var(--space-3); }
+
+  .flow {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: clamp(32px, 5vw, 56px);
+    padding: 0;
+    counter-reset: none;
+  }
+  @media (min-width: 640px) {
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .flow__step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: var(--border-w) solid var(--border);
+    border-bottom-width: var(--border-depth);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  /* Flecha entre pasos (solo cuando van en una fila) */
+  @media (min-width: 1024px) {
+    .flow__step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 50%;
+      right: calc(var(--space-4) * -1);
+      z-index: 1;
+      translate: 50% -50%;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      font-size: 0.9rem;
+      line-height: 1;
+      color: var(--ink);
+      background: var(--bg);
+      border: var(--border-w) solid var(--border);
+      border-radius: 50%;
+    }
+  }
+
+  .flow__num {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: var(--w-display);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-ink);
+  }
+  .flow__label { margin-top: var(--space-2); }
+  .flow__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: var(--w-heading);
+    line-height: 1.15;
+    letter-spacing: var(--tracking-display);
+    color: var(--ink);
+  }
+  .flow__detail { color: var(--text); }
+
+  :global([data-theme='light']) .flow__step:first-child {
+    background: var(--tint);
+    border-color: var(--accent);
+    border-bottom-color: var(--accent-ink);
+  }
+  :global([data-theme='dark']) .flow__step { border-width: 1px; background: transparent; }
+  :global([data-theme='dark']) .flow__num { font-weight: 300; color: var(--muted); }
+  :global([data-theme='dark']) .flow__title { font-weight: 400; }
+  :global([data-theme='dark']) .flow__step::after { border-width: 1px; }
+
+  /* ---------- Cuerpo ---------- */
+  .case__body {
+    max-width: calc(760px + var(--gutter) * 2);
+  }
+  .case__body .prose > :global(h2:first-child) { margin-top: 0; }
+
+  .case__end {
+    padding-block: var(--space-16) var(--section-gap);
+  }
+  .case__end-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-10);
+  }
+</style>
