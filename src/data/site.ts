@@ -59,7 +59,7 @@ export interface Project {
 
 /*
  * TODO (Yesid): completa tecnologías, enlaces y detalles reales de
- * imágenes con IA y geovisor (redactados solo a partir del nombre).
+ * imágenes con IA (redactados solo a partir del nombre).
  * El orden de esta lista es el orden en que se muestran.
  */
 export const PROJECTS: Project[] = [
@@ -94,11 +94,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'geovisor',
-    title: 'Geovisor',
-    kicker: 'Mapas · Datos geográficos',
+    title: 'Geovisor de conflictividad socioambiental',
+    kicker: 'Mapas · Gobierno',
     description:
-      'Visor web de información geográfica para consultar capas y datos espaciales sobre un mapa interactivo.',
-    tech: [],
+      'Visor geográfico para una entidad del Gobierno de Colombia que muestra en un mapa y en un tablero los casos de conflictividad socioambiental y las alertas tempranas en minería, energía e hidrocarburos, sobre capas oficiales como títulos mineros, parques nacionales y territorios étnicos. Protege los datos personales desde el servidor y cumple WCAG 2.1 AA y los lineamientos GOV.CO.',
+    highlight: '9 capas oficiales',
+    tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'zod', 'Playwright', 'Docker'],
     motif: 'map',
   },
   {

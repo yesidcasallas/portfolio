@@ -1,4 +1,6 @@
+# Todos los bots son bienvenidos, también los de buscadores y asistentes de IA.
 User-agent: *
 Allow: /
 
+# Resumen del sitio para asistentes de IA: https://yesidcasallas.com/llms.txt
 Sitemap: https://yesidcasallas.com/sitemap-index.xml
