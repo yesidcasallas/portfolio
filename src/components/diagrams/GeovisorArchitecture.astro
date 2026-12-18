@@ -1,0 +1,198 @@
+---
+/**
+ * Diagrama de arquitectura del Geovisor de conflictividad socioambiental.
+ * Dos dibujos del mismo sistema: horizontal (escritorio) y vertical (móvil).
+ * Ambos son decorativos (aria-hidden); la descripción accesible va en texto.
+ */
+import './diagram.css'
+
+const sources = ['KoboToolbox', 'ANM', 'ANH', 'UPME', 'Parques Nacionales', 'ANT', 'DANE']
+
+/** Capas del servidor, en el orden en que pasan los datos. */
+const layers = [
+  { name: 'Adaptadores', lines: ['Kobo · ArcGIS · DANE', 'tiempo límite y reintentos'] },
+  { name: 'Dominio', lines: ['agrupa registros en casos,', 'filtra y cuenta'], core: true },
+  { name: 'BFF · /api', lines: ['quita datos personales', 'y falla cerrado'] },
+]
+
+/** Casos agrupados que se dibujan sobre el mapa (decorativos). */
+const clusters = [
+  { dx: 50, dy: 50, r: 18, n: '12' },
+  { dx: 122, dy: 86, r: 13, n: '5' },
+  { dx: 222, dy: 46, r: 22, n: '28' },
+  { dx: 300, dy: 92, r: 12, n: '3' },
+]
+
+/* ---- Horizontal ---- */
+const wSources = sources.map((name, i) => ({ name, y: 66 + i * 52, cy: 86 + i * 52 }))
+const wLayers = layers.map((l, i) => ({ ...l, y: 108 + i * 112 }))
+
+/* ---- Vertical ---- */
+const tSources = sources.map((name, i) =>
+  i === sources.length - 1 && sources.length % 2 === 1
+    ? { name, x: 100, y: 42 + Math.floor(i / 2) * 44 }
+    : { name, x: 15 + (i % 2) * 170, y: 42 + Math.floor(i / 2) * 44 },
+)
+const tLayers = layers.map((l, i) => ({ ...l, y: 348 + i * 108 }))
+---
+
+<figure class="arch" data-reveal="scale">
+  <!-- Escritorio -->
+  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 480" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="geo-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <!-- Fuentes -->
+    <text class="t t--label" x="112" y="44">FUENTES</text>
+    {wSources.map((s) => (
+      <path class="flow-line" d={`M200 ${s.cy}C238 ${s.cy} 232 148 262 148`} marker-end="url(#geo-arrow-w)" />
+    ))}
+    {wSources.map((s) => (
+      <g>
+        <rect class="box box--paper" x="25" y={s.y} width="175" height="40" rx="20" />
+        <text class="t t--pill" x="112" y={s.cy + 5}>{s.name}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="112" y="440">casos, capas oficiales</text>
+    <text class="t t--small" x="112" y="458">y municipios</text>
+
+    <!-- Servidor -->
+    <rect class="box box--tint" x="268" y="30" width="400" height="420" rx="22" />
+    <text class="t t--strong" x="468" y="64">Servidor Next.js</text>
+    <text class="t t--small" x="468" y="86">el único que ve el token</text>
+    {wLayers.map((l, i) => (
+      <g>
+        {i > 0 && <path class="flow-line" d={`M468 ${l.y - 26}V${l.y - 6}`} marker-end="url(#geo-arrow-w)" />}
+        <rect class={`box ${l.core ? 'box--core' : 'box--paper'}`} x="298" y={l.y} width="340" height="86" rx="14" />
+        <text class={`t ${l.core ? 't--core-title' : 't--strong'}`} x="468" y={l.y + 32}>{l.name}</text>
+        <text class={`t ${l.core ? 't--core' : 't--small'}`} x="468" y={l.y + 54}>{l.lines[0]}</text>
+        <text class={`t ${l.core ? 't--core' : 't--small'}`} x="468" y={l.y + 72}>{l.lines[1]}</text>
+      </g>
+    ))}
+
+    <!-- Servidor → navegador -->
+    <path class="flow-line" d="M668 375H754" marker-end="url(#geo-arrow-w)" />
+    <text class="t t--edge" x="711" y="363">publica</text>
+
+    <!-- Navegador -->
+    <rect class="box box--paper" x="760" y="30" width="415" height="420" rx="18" />
+    <path class="box" d="M760 74H1175" />
+    <circle class="box box--paper" cx="784" cy="52" r="6" />
+    <circle class="box box--paper" cx="804" cy="52" r="6" />
+    <circle class="box box--paper" cx="824" cy="52" r="6" />
+    <rect class="box box--paper" x="846" y="40" width="312" height="24" rx="12" />
+    <text class="t t--band t--start" x="862" y="57">/mapa?departamento=…&amp;año=2026</text>
+
+    <rect class="box box--db" x="780" y="92" width="375" height="164" rx="14" />
+    {clusters.map((c) => (
+      <g>
+        <circle class="box box--paper" cx={790 + c.dx} cy={92 + c.dy} r={c.r} />
+        <text class="t t--band-strong" x={790 + c.dx} y={92 + c.dy + 5}>{c.n}</text>
+      </g>
+    ))}
+    <text class="t t--strong t--start" x="800" y="216">Mapa</text>
+    <text class="t t--small t--start" x="800" y="238">MapLibre · casos y 9 capas</text>
+
+    <rect class="box box--paper" x="780" y="272" width="180" height="76" rx="14" />
+    <text class="t t--strong" x="870" y="304">Tablero</text>
+    <text class="t t--small" x="870" y="326">KPI · gráficas · CSV</text>
+    <rect class="box box--paper" x="975" y="272" width="180" height="76" rx="14" />
+    <text class="t t--strong" x="1065" y="304">Ficha</text>
+    <text class="t t--small" x="1065" y="326">del caso</text>
+
+    <text class="t t--small" x="967" y="388">WCAG 2.1 AA · alto contraste</text>
+    <text class="t t--small" x="967" y="408">teclado · lista en vez de mapa</text>
+    <text class="t t--label" x="967" y="436">NAVEGADOR</text>
+  </svg>
+
+  <!-- Móvil -->
+  <svg class="arch__svg arch__svg--tall" viewBox="0 0 360 1060" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="geo-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <text class="t t--label" x="180" y="26">FUENTES</text>
+    {tSources.map((s) => (
+      <g>
+        <rect class="box box--paper" x={s.x} y={s.y} width="160" height="36" rx="18" />
+        <text class="t t--band-strong" x={s.x + 80} y={s.y + 23}>{s.name}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="180" y="238">casos, capas oficiales y municipios</text>
+
+    <path class="flow-line" d="M180 248V274" marker-end="url(#geo-arrow-t)" />
+
+    <rect class="box box--tint" x="15" y="280" width="330" height="392" rx="20" />
+    <text class="t t--strong" x="180" y="312">Servidor Next.js</text>
+    <text class="t t--small" x="180" y="334">el único que ve el token</text>
+    {tLayers.map((l, i) => (
+      <g>
+        {i > 0 && <path class="flow-line" d={`M180 ${l.y - 22}V${l.y - 6}`} marker-end="url(#geo-arrow-t)" />}
+        <rect class={`box ${l.core ? 'box--core' : 'box--paper'}`} x="35" y={l.y} width="290" height="84" rx="14" />
+        <text class={`t ${l.core ? 't--core-title' : 't--strong'}`} x="180" y={l.y + 30}>{l.name}</text>
+        <text class={`t ${l.core ? 't--core' : 't--small'}`} x="180" y={l.y + 52}>{l.lines[0]}</text>
+        <text class={`t ${l.core ? 't--core' : 't--small'}`} x="180" y={l.y + 70}>{l.lines[1]}</text>
+      </g>
+    ))}
+
+    <path class="flow-line" d="M180 680V708" marker-end="url(#geo-arrow-t)" />
+    <text class="t t--edge t--start" x="194" y="700">publica</text>
+
+    <rect class="box box--paper" x="15" y="714" width="330" height="336" rx="18" />
+    <path class="box" d="M15 754H345" />
+    <circle class="box box--paper" cx="36" cy="734" r="5" />
+    <circle class="box box--paper" cx="52" cy="734" r="5" />
+    <circle class="box box--paper" cx="68" cy="734" r="5" />
+    <rect class="box box--paper" x="84" y="722" width="248" height="24" rx="12" />
+    <text class="t t--band t--start" x="98" y="739">/mapa?año=2026</text>
+
+    <rect class="box box--db" x="30" y="768" width="300" height="130" rx="14" />
+    {clusters.map((c) => (
+      <g>
+        <circle class="box box--paper" cx={34 + c.dx * 0.86} cy={760 + c.dy * 0.8} r={c.r * 0.85} />
+        <text class="t t--band-strong" x={34 + c.dx * 0.86} y={760 + c.dy * 0.8 + 5}>{c.n}</text>
+      </g>
+    ))}
+    <text class="t t--strong t--start" x="46" y="868">Mapa</text>
+    <text class="t t--band t--start" x="46" y="888">casos y 9 capas</text>
+
+    <rect class="box box--paper" x="30" y="912" width="142" height="64" rx="12" />
+    <text class="t t--band-strong" x="101" y="940">Tablero</text>
+    <text class="t t--band" x="101" y="960">KPI y gráficas</text>
+    <rect class="box box--paper" x="188" y="912" width="142" height="64" rx="12" />
+    <text class="t t--band-strong" x="259" y="940">Ficha</text>
+    <text class="t t--band" x="259" y="960">del caso</text>
+
+    <text class="t t--band" x="180" y="1004">WCAG 2.1 AA · teclado</text>
+    <text class="t t--label" x="180" y="1032">NAVEGADOR</text>
+  </svg>
+
+  <!-- Descripción para lectores de pantalla -->
+  <div class="visually-hidden">
+    <p>Diagrama de arquitectura del geovisor:</p>
+    <ol>
+      <li>
+        Fuentes: los casos registrados en KoboToolbox, las capas oficiales de ANM, ANH, UPME, Parques Nacionales y ANT,
+        y la tabla de municipios del DANE.
+      </li>
+      <li>
+        Servidor Next.js, el único que ve el token: los adaptadores traen cada fuente con tiempo límite y reintentos; el
+        dominio agrupa los registros en casos, filtra y cuenta; el BFF, en las rutas de la API, quita los datos
+        personales y, si detecta uno, no publica nada.
+      </li>
+      <li>
+        Navegador: el mapa con MapLibre muestra los casos agrupados y las 9 capas; además hay un tablero con indicadores,
+        gráficas y descarga en CSV, y la ficha de cada caso. Los filtros viven en la URL, y el visor cumple WCAG 2.1 AA.
+      </li>
+    </ol>
+  </div>
+
+  <figcaption class="arch__caption">
+    <span>El navegador solo recibe datos publicables: nunca habla con KoboToolbox ni con las entidades.</span>
+  </figcaption>
+</figure>
