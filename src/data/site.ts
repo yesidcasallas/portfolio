@@ -59,7 +59,7 @@ export interface Project {
 
 /*
  * TODO (Yesid): completa tecnologías, enlaces y detalles reales de
- * imágenes con IA, radicación IPS y geovisor (redactados solo a partir del nombre).
+ * imágenes con IA y geovisor (redactados solo a partir del nombre).
  * El orden de esta lista es el orden en que se muestran.
  */
 export const PROJECTS: Project[] = [
@@ -85,10 +85,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'radicacion-ips',
     title: 'Radicación y auditoría para IPS',
-    kicker: 'Salud · Sistema interno',
+    kicker: 'Salud · IA aplicada',
     description:
-      'Plataforma para que las IPS radiquen sus cuentas y lleven la auditoría de cada una, con trazabilidad del proceso de principio a fin.',
-    tech: [],
+      'Plataforma para una IPS en Colombia que reúne las autorizaciones de las EPS, la asignación de profesionales y los soportes clínicos de cada atención. Los profesionales radican sus cuentas de cobro, una IA lee y valida los soportes en PDF, Facturación audita cada servicio y Contabilidad paga, cada rol con sus propios permisos.',
+    highlight: 'En pruebas con usuarios reales',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Redis', 'Claude API', 'Docker'],
     motif: 'ledger',
   },
   {

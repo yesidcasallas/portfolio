@@ -1,0 +1,186 @@
+---
+/**
+ * Diagrama de arquitectura de la plataforma de radicación y auditoría para una IPS.
+ * Dos dibujos del mismo sistema: horizontal (escritorio) y vertical (móvil).
+ * Ambos son decorativos (aria-hidden); la descripción accesible va en texto.
+ */
+import './diagram.css'
+
+const roles = ['Profesional', 'Facturación', 'IPS', 'Contabilidad', 'Administrador', 'Recursos humanos']
+
+const modules = [
+  { name: 'Identidad', detail: 'usuarios y roles' },
+  { name: 'Autorizaciones', detail: 'preautorizaciones' },
+  { name: 'Radicación', detail: 'cuentas de cobro' },
+  { name: 'Soportes', detail: 'PDF y validación' },
+  { name: 'Lectura con IA', detail: 'lee los PDF', ai: true },
+]
+
+/** Servicios que usa la web, fuera de Supabase. */
+const services = [
+  { name: 'Redis + BullMQ', detail: 'borradores y cola de validación', edge: 'cola' },
+  { name: 'Claude Haiku', detail: 'lee los soportes y responde en JSON', edge: 'lee', ai: true },
+  { name: 'Resend', detail: 'avisos por correo', edge: 'avisa' },
+]
+
+/* ---- Horizontal ---- */
+const wRoles = roles.map((name, i) => ({ name, y: 70 + i * 58, cy: 90 + i * 58 }))
+const wModules = modules.map((m, i) => ({ ...m, y: 108 + i * 56 }))
+const wServices = services.map((s, i) => ({ ...s, y: 232 + i * 80, cy: 263 + i * 80 }))
+
+/* ---- Vertical ---- */
+const tRoles = roles.map((name, i) => ({ name, x: 15 + (i % 2) * 170, y: 42 + Math.floor(i / 2) * 44 }))
+const tModules = modules.map((m, i) => ({ ...m, y: 282 + i * 48 }))
+const tServices = services.map((s, i) => ({ ...s, y: 768 + i * 74 }))
+---
+
+<figure class="arch" data-reveal="scale">
+  <!-- Escritorio -->
+  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 480" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="ips-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <!-- Usuarios -->
+    <text class="t t--label" x="110" y="48">USUARIOS</text>
+    {wRoles.map((r) => (
+      <path class="flow-line" d={`M195 ${r.cy}C226 ${r.cy} 226 240 254 240`} marker-end="url(#ips-arrow-w)" />
+    ))}
+    {wRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x="25" y={r.y} width="170" height="40" rx="20" />
+        <text class="t t--pill" x="110" y={r.cy + 5}>{r.name}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="110" y="440">Cada rol ve</text>
+    <text class="t t--small" x="110" y="458">solo lo suyo</text>
+
+    <!-- Aplicación web -->
+    <rect class="box box--tint" x="260" y="30" width="380" height="420" rx="22" />
+    <text class="t t--strong" x="450" y="66">Next.js</text>
+    <text class="t t--small" x="450" y="88">PWA responsive y API</text>
+    {wModules.map((m) => (
+      <g>
+        <rect class={`box ${m.ai ? 'box--app' : 'box--paper'}`} x="290" y={m.y} width="320" height="44" rx="12" />
+        <text class="t t--band-strong t--start" x="310" y={m.y + 27}>{m.name}</text>
+        <text class="t t--band t--end" x="590" y={m.y + 27}>{m.detail}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="450" y="410">módulos en capas: dominio,</text>
+    <text class="t t--small" x="450" y="428">aplicación e infraestructura</text>
+
+    <!-- Supabase -->
+    <path class="flow-line" d="M640 120H724" marker-end="url(#ips-arrow-w)" />
+    <text class="t t--edge" x="682" y="108">datos</text>
+    <rect class="box box--group" x="730" y="30" width="445" height="180" rx="18" />
+    <text class="t t--label" x="952" y="58">SUPABASE AUTOHOSPEDADO</text>
+
+    <rect class="box box--paper" x="750" y="80" width="120" height="110" rx="14" />
+    <text class="t t--strong" x="810" y="128">Auth</text>
+    <text class="t t--small" x="810" y="150">sesión</text>
+    <text class="t t--small" x="810" y="168">y roles</text>
+
+    <path class="box box--db" d="M890 92V178A62 14 0 0 0 1014 178V92" />
+    <ellipse class="box box--db" cx="952" cy="92" rx="62" ry="14" />
+    <text class="t t--band-strong" x="952" y="138">PostgreSQL</text>
+    <text class="t t--small" x="952" y="158">con RLS</text>
+
+    <rect class="box box--paper" x="1035" y="80" width="120" height="110" rx="14" />
+    <text class="t t--strong" x="1095" y="128">Storage</text>
+    <text class="t t--small" x="1095" y="150">PDF</text>
+    <text class="t t--small" x="1095" y="168">privados</text>
+
+    <!-- Otros servicios -->
+    {wServices.map((s) => (
+      <g>
+        <path class="flow-line" d={`M640 ${s.cy}H724`} marker-end="url(#ips-arrow-w)" />
+        <text class="t t--edge" x="682" y={s.cy - 12}>{s.edge}</text>
+        <rect class={`box ${s.ai ? 'box--app' : 'box--paper'}`} x="730" y={s.y} width="445" height="62" rx="14" />
+        <text class="t t--band-strong t--start" x="752" y={s.cy + 5}>{s.name}</text>
+        <text class="t t--band t--end" x="1155" y={s.cy + 5}>{s.detail}</text>
+      </g>
+    ))}
+  </svg>
+
+  <!-- Móvil -->
+  <svg class="arch__svg arch__svg--tall" viewBox="0 0 360 990" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="ips-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <text class="t t--label" x="180" y="26">USUARIOS</text>
+    {tRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x={r.x} y={r.y} width="160" height="36" rx="18" />
+        <text class="t t--band-strong" x={r.x + 80} y={r.y + 23}>{r.name}</text>
+      </g>
+    ))}
+
+    <path class="flow-line" d="M180 176V202" marker-end="url(#ips-arrow-t)" />
+
+    <rect class="box box--tint" x="15" y="208" width="330" height="352" rx="20" />
+    <text class="t t--strong" x="180" y="242">Next.js</text>
+    <text class="t t--small" x="180" y="264">PWA responsive y API</text>
+    {tModules.map((m) => (
+      <g>
+        <rect class={`box ${m.ai ? 'box--app' : 'box--paper'}`} x="35" y={m.y} width="290" height="40" rx="12" />
+        <text class="t t--band-strong t--start" x="52" y={m.y + 25}>{m.name}</text>
+        <text class="t t--band t--end" x="308" y={m.y + 25}>{m.detail}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="180" y="542">dominio, aplicación e infraestructura</text>
+
+    <path class="flow-line" d="M180 568V596" marker-end="url(#ips-arrow-t)" />
+    <text class="t t--edge t--start" x="194" y="588">usa</text>
+
+    <rect class="box box--group" x="8" y="602" width="344" height="150" rx="16" />
+    <text class="t t--label" x="180" y="626">SUPABASE</text>
+    <rect class="box box--paper" x="18" y="642" width="100" height="96" rx="12" />
+    <text class="t t--band-strong" x="68" y="684">Auth</text>
+    <text class="t t--band" x="68" y="704">sesión</text>
+    <text class="t t--band" x="68" y="722">y roles</text>
+    <path class="box box--db" d="M128 654V724A52 14 0 0 0 232 724V654" />
+    <ellipse class="box box--db" cx="180" cy="654" rx="52" ry="14" />
+    <text class="t t--band-strong" x="180" y="694">PostgreSQL</text>
+    <text class="t t--band" x="180" y="714">con RLS</text>
+    <rect class="box box--paper" x="242" y="642" width="100" height="96" rx="12" />
+    <text class="t t--band-strong" x="292" y="684">Storage</text>
+    <text class="t t--band" x="292" y="704">PDF</text>
+    <text class="t t--band" x="292" y="722">privados</text>
+
+    {tServices.map((s) => (
+      <g>
+        <rect class={`box ${s.ai ? 'box--app' : 'box--paper'}`} x="8" y={s.y} width="344" height="62" rx="14" />
+        <text class="t t--band-strong" x="180" y={s.y + 26}>{s.name}</text>
+        <text class="t t--band" x="180" y={s.y + 47}>{s.detail}</text>
+      </g>
+    ))}
+  </svg>
+
+  <!-- Descripción para lectores de pantalla -->
+  <div class="visually-hidden">
+    <p>Diagrama de arquitectura de la plataforma de radicación y auditoría:</p>
+    <ol>
+      <li>Usuarios con seis roles: profesional, facturación, IPS, contabilidad, administrador y recursos humanos.</li>
+      <li>
+        Aplicación web en Next.js, una PWA con su API, organizada en módulos con capas de dominio, aplicación e
+        infraestructura: identidad, autorizaciones, radicación, soportes y lectura con IA.
+      </li>
+      <li>
+        Supabase autohospedado: Auth para la sesión y los roles, PostgreSQL con seguridad por filas y Storage para los
+        PDF en buckets privados. Solo el servidor de la web habla con Supabase.
+      </li>
+      <li>Redis con BullMQ guarda los borradores y la cola de validaciones.</li>
+      <li>Claude Haiku, por la API de Anthropic, lee los soportes en PDF y responde en JSON.</li>
+      <li>Resend envía los avisos por correo.</li>
+    </ol>
+  </div>
+
+  <figcaption class="arch__caption">
+    <span>Todo pasa por el servidor: el navegador nunca habla con Supabase.</span>
+  </figcaption>
+</figure>
