@@ -1,6 +1,6 @@
 ---
 /**
- * Ilustración animada de un proyecto (radar, documento, mapa, red, estudio).
+ * Ilustración animada de un proyecto (radar, documento, mapa, red, estudio, medidor).
  * La usan la lista de proyectos y la página de cada proyecto.
  */
 import type { Project } from '../data/site'
@@ -57,6 +57,25 @@ const studioVariants = [
   { y: 50, fill: 'fy', d: 0 },
   { y: 121, fill: 'ft', d: 0.15 },
   { y: 192, fill: 'fv', d: 0.3 },
+]
+
+/* ---- Medidor de un índice (motivo "gauge"): cuatro bandas, aguja y barras ---- */
+const GX = 200
+const GY = 176
+const pt = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180
+  return `${(GX + r * Math.cos(a)).toFixed(1)} ${(GY - r * Math.sin(a)).toFixed(1)}`
+}
+const gaugeBands = ['fk', 'fo', 'fy', 'fg'].map((fill, k) => {
+  const a0 = 180 - 45 * k
+  const a1 = a0 - 45
+  return { fill, d: `M${pt(124, a0)}A124 124 0 0 1 ${pt(124, a1)}L${pt(84, a1)}A84 84 0 0 0 ${pt(84, a0)}Z` }
+})
+const gaugeBars = [
+  { x: 132, h: 24, fill: 'fb', d: 0 },
+  { x: 172, h: 38, fill: 'fv', d: 0.1 },
+  { x: 212, h: 30, fill: 'fy', d: 0.2 },
+  { x: 252, h: 44, fill: 'fg', d: 0.3 },
 ]
 ---
 
@@ -163,6 +182,22 @@ const studioVariants = [
       ))}
       <path class="o fy fx sparkle" d="M214 22l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" />
       <path class="o fy fx sparkle" d="M60 236l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" style="--d:1.2s" />
+    </svg>
+  )}
+
+  {motif === 'gauge' && (
+    <svg class="art" viewBox="0 0 400 300" focusable="false">
+      {gaugeBands.map((b) => <path class={`o ${b.fill}`} d={b.d} />)}
+      <path class="thin dashed" d={`M${pt(146, 180)}A146 146 0 0 1 ${pt(146, 0)}`} />
+      <g class="needle">
+        <path class="o fp" d={`M${GX - 7} ${GY}L${GX} ${GY - 112}L${GX + 7} ${GY}Z`} />
+      </g>
+      <circle class="o fb fx" cx={GX} cy={GY} r="13" />
+      <path class="o" d="M112 286H288" />
+      {gaugeBars.map((b) => (
+        <rect class={`o ${b.fill} bar`} x={b.x} y={286 - b.h} width="24" height={b.h} rx="5" style={`--d:${b.d}s`} />
+      ))}
+      <path class="o fy fx sparkle" d="M334 44l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
     </svg>
   )}
 
@@ -326,6 +361,23 @@ const studioVariants = [
     translate: 0 -40px;
     opacity: 0;
   }
+
+  /* Medidor: la aguja sube hasta su lectura y las barras crecen al revelar */
+  .needle {
+    transform-box: view-box;
+    transform-origin: 200px 176px;
+    rotate: 52deg;
+    transition: rotate var(--dur-slow) var(--ease-pop);
+    transition-delay: 0.45s;
+  }
+  :global(.js) .panel:not(.is-in) .needle { rotate: -84deg; }
+  .bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: scale var(--dur-base) var(--ease-pop);
+    transition-delay: calc(0.55s + var(--d, 0s));
+  }
+  :global(.js) .panel:not(.is-in) .bar { scale: 1 0; }
 
   /* Red neuronal */
   .pulse {

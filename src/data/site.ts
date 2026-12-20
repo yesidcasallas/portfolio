@@ -52,7 +52,7 @@ export interface Project {
   highlight?: string
   tech: string[]
   /** Forma decorativa del panel visual. */
-  motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio'
+  motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio' | 'gauge'
   repo?: string
   /** URL del proyecto en línea. Su botón dice «Ver proyecto» y se muestra en la página del proyecto. */
   demo?: string
@@ -103,6 +103,16 @@ export const PROJECTS: Project[] = [
     tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'zod', 'Playwright', 'Docker'],
     motif: 'map',
     demo: 'https://visor.yesidcasallas.com/',
+  },
+  {
+    id: 'indice-gobernanza-ambiental',
+    title: 'Índice de Gobernanza Ambiental',
+    kicker: 'Datos · Gobierno',
+    description:
+      'Plataforma que mide, calcula y visualiza la gobernanza ambiental del sector minero-energético de Colombia con 51 indicadores agrupados en dimensiones. Un asistente guía la carga de los datos de cada año, el backend calcula cada indicador y el índice general, y los tableros públicos muestran su evolución año a año, con acceso por roles.',
+    highlight: '51 indicadores',
+    tech: ['Django', 'Django Ninja', 'React', 'TypeScript', 'PostgreSQL', 'ECharts', 'Docker'],
+    motif: 'gauge',
   },
   {
     id: 'deteccion-ia',

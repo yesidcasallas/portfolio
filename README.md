@@ -42,7 +42,7 @@ detalle; el bloque `flow` (opcional) arma la sección "Cómo funciona":
 
 ```md
 ---
-diagram: 'radar'   # opcional: diagrama de arquitectura ('radar', 'ips' o 'geovisor', en src/components/diagrams/)
+diagram: 'radar'   # opcional: diagrama de arquitectura ('radar', 'ips', 'geovisor' o 'iga', en src/components/diagrams/)
 flow:
   - label: 'Fuentes'
     title: 'Operadores'
