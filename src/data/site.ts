@@ -54,6 +54,7 @@ export interface Project {
   /** Forma decorativa del panel visual. */
   motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio'
   repo?: string
+  /** URL del proyecto en línea. Su botón dice «Ver proyecto» y se muestra en la página del proyecto. */
   demo?: string
 }
 
@@ -101,6 +102,7 @@ export const PROJECTS: Project[] = [
     highlight: '9 capas oficiales',
     tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'zod', 'Playwright', 'Docker'],
     motif: 'map',
+    demo: 'https://visor.yesidcasallas.com/',
   },
   {
     id: 'deteccion-ia',

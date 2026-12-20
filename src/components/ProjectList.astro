@@ -53,9 +53,10 @@ const pageUrl = (p: Project) => (pages.has(p.id) ? `/proyectos/${p.id}` : undefi
                   <span class="btn__icon" aria-hidden="true">→</span>
                 </a>
               )}
-              {p.demo && (
-                <a class:list={['btn', pageUrl(p) ? 'btn--ghost' : 'btn--primary']} href={p.demo} target="_blank" rel="noopener noreferrer">
-                  Ver demo<span class="visually-hidden"> de {p.title} (se abre en otra pestaña)</span>
+              {/* Con página propia, el enlace al sitio en vivo está en ella. */}
+              {p.demo && !pageUrl(p) && (
+                <a class="btn btn--primary" href={p.demo} target="_blank" rel="noopener noreferrer">
+                  Ver proyecto<span class="visually-hidden"> {p.title} (se abre en otra pestaña)</span>
                   <span class="btn__icon" aria-hidden="true">↗</span>
                 </a>
               )}
