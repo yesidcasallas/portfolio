@@ -1,0 +1,172 @@
+---
+/**
+ * Diagrama de arquitectura del Índice de Gobernanza Ambiental (IGA).
+ * Dos dibujos del mismo sistema: horizontal (escritorio) y vertical (móvil).
+ * Ambos son decorativos (aria-hidden); la descripción accesible va en texto.
+ */
+import './diagram.css'
+
+const roles = ['Público', 'Editor', 'Administrador']
+
+const screens = [
+  { name: 'Tableros', detail: 'el índice año a año' },
+  { name: 'Asistente', detail: 'carga paso a paso' },
+  { name: 'Administración', detail: 'usuarios, años y fichas' },
+]
+
+/* ---- Horizontal ---- */
+const wRoles = roles.map((name, i) => ({ name, y: 140 + i * 60, cy: 160 + i * 60 }))
+const wScreens = screens.map((s, i) => ({ ...s, y: 140 + i * 70 }))
+
+/* ---- Vertical ---- */
+const tRoles = roles.map((name, i) =>
+  i === 2 ? { name, x: 100, y: 86 } : { name, x: 15 + i * 170, y: 42 },
+)
+const tScreens = screens.map((s, i) => ({ ...s, y: 236 + i * 68 }))
+---
+
+<figure class="arch" data-reveal="scale">
+  <!-- Escritorio -->
+  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 440" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="iga-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <!-- Usuarios -->
+    <text class="t t--label" x="105" y="116">USUARIOS</text>
+    {wRoles.map((r) => (
+      <path class="flow-line" d={`M185 ${r.cy}C210 ${r.cy} 210 220 236 220`} marker-end="url(#iga-arrow-w)" />
+    ))}
+    {wRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x="25" y={r.y} width="160" height="40" rx="20" />
+        <text class="t t--pill" x="105" y={r.cy + 5}>{r.name}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="105" y="346">consulta abierta,</text>
+    <text class="t t--small" x="105" y="364">carga con permisos</text>
+
+    <!-- SPA -->
+    <rect class="box box--paper" x="242" y="60" width="270" height="320" rx="20" />
+    <text class="t t--strong" x="377" y="96">SPA React</text>
+    <text class="t t--small" x="377" y="118">TypeScript · TanStack · ECharts</text>
+    {wScreens.map((s) => (
+      <g>
+        <rect class="box box--tint" x="262" y={s.y} width="230" height="58" rx="12" />
+        <text class="t t--band-strong" x="377" y={s.y + 25}>{s.name}</text>
+        <text class="t t--band" x="377" y={s.y + 45}>{s.detail}</text>
+      </g>
+    ))}
+
+    <!-- SPA → API -->
+    <path class="flow-line" d="M512 220H576" marker-end="url(#iga-arrow-w)" />
+    <text class="t t--edge" x="544" y="208">JWT</text>
+
+    <!-- API -->
+    <rect class="box box--tint" x="582" y="40" width="330" height="360" rx="20" />
+    <text class="t t--strong" x="747" y="76">API Django Ninja</text>
+    <text class="t t--small" x="747" y="98">79 endpoints · OpenAPI</text>
+    <rect class="box box--core" x="607" y="118" width="280" height="122" rx="14" />
+    <text class="t t--core-title" x="747" y="162">Calculadoras</text>
+    <text class="t t--core" x="747" y="186">51 indicadores,</text>
+    <text class="t t--core" x="747" y="206">normaliza y agrega</text>
+    <rect class="box box--paper" x="607" y="258" width="132" height="62" rx="12" />
+    <text class="t t--band-strong" x="673" y="284">Auth</text>
+    <text class="t t--band" x="673" y="304">JWT y roles</text>
+    <rect class="box box--paper" x="755" y="258" width="132" height="62" rx="12" />
+    <text class="t t--band-strong" x="821" y="284">Fichas</text>
+    <text class="t t--band" x="821" y="304">PDF por año</text>
+    <text class="t t--small" x="747" y="366">Docker · waitress · Nginx</text>
+
+    <!-- API → PostgreSQL -->
+    <path class="flow-line" d="M912 220H984" marker-end="url(#iga-arrow-w)" />
+    <text class="t t--edge" x="948" y="208">ORM</text>
+
+    <!-- PostgreSQL -->
+    <path class="box box--db" d="M990 170V270A70 16 0 0 0 1130 270V170" />
+    <ellipse class="box box--db" cx="1060" cy="170" rx="70" ry="16" />
+    <text class="t t--strong" x="1060" y="222">PostgreSQL</text>
+    <text class="t t--small" x="1060" y="244">valores anuales</text>
+    <text class="t t--small" x="1060" y="262">y migraciones</text>
+  </svg>
+
+  <!-- Móvil -->
+  <svg class="arch__svg arch__svg--tall" viewBox="0 0 360 950" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="iga-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <text class="t t--label" x="180" y="26">USUARIOS</text>
+    {tRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x={r.x} y={r.y} width="160" height="36" rx="18" />
+        <text class="t t--band-strong" x={r.x + 80} y={r.y + 23}>{r.name}</text>
+      </g>
+    ))}
+
+    <path class="flow-line" d="M180 132V158" marker-end="url(#iga-arrow-t)" />
+
+    <rect class="box box--paper" x="15" y="164" width="330" height="290" rx="20" />
+    <text class="t t--strong" x="180" y="196">SPA React</text>
+    <text class="t t--small" x="180" y="218">TypeScript · TanStack · ECharts</text>
+    {tScreens.map((s) => (
+      <g>
+        <rect class="box box--tint" x="35" y={s.y} width="290" height="56" rx="12" />
+        <text class="t t--band-strong" x="180" y={s.y + 24}>{s.name}</text>
+        <text class="t t--band" x="180" y={s.y + 44}>{s.detail}</text>
+      </g>
+    ))}
+
+    <path class="flow-line" d="M180 462V490" marker-end="url(#iga-arrow-t)" />
+    <text class="t t--edge t--start" x="194" y="482">JWT</text>
+
+    <rect class="box box--tint" x="15" y="496" width="330" height="300" rx="20" />
+    <text class="t t--strong" x="180" y="528">API Django Ninja</text>
+    <text class="t t--small" x="180" y="550">79 endpoints · OpenAPI</text>
+    <rect class="box box--core" x="35" y="566" width="290" height="104" rx="14" />
+    <text class="t t--core-title" x="180" y="604">Calculadoras</text>
+    <text class="t t--core" x="180" y="628">51 indicadores,</text>
+    <text class="t t--core" x="180" y="648">normaliza y agrega</text>
+    <rect class="box box--paper" x="35" y="684" width="137" height="60" rx="12" />
+    <text class="t t--band-strong" x="103" y="708">Auth</text>
+    <text class="t t--band" x="103" y="728">JWT y roles</text>
+    <rect class="box box--paper" x="188" y="684" width="137" height="60" rx="12" />
+    <text class="t t--band-strong" x="256" y="708">Fichas</text>
+    <text class="t t--band" x="256" y="728">PDF por año</text>
+    <text class="t t--small" x="180" y="774">Docker · waitress · Nginx</text>
+
+    <path class="flow-line" d="M180 804V832" marker-end="url(#iga-arrow-t)" />
+    <text class="t t--edge t--start" x="194" y="824">ORM</text>
+
+    <path class="box box--db" d="M110 852V920A70 16 0 0 0 250 920V852" />
+    <ellipse class="box box--db" cx="180" cy="852" rx="70" ry="16" />
+    <text class="t t--strong" x="180" y="890">PostgreSQL</text>
+    <text class="t t--small" x="180" y="912">valores anuales</text>
+  </svg>
+
+  <!-- Descripción para lectores de pantalla -->
+  <div class="visually-hidden">
+    <p>Diagrama de arquitectura del Índice de Gobernanza Ambiental:</p>
+    <ol>
+      <li>Usuarios: el público consulta sin iniciar sesión; editores y administradores cargan y administran los datos.</li>
+      <li>
+        SPA en React con TypeScript, TanStack y ECharts: tableros del índice año a año, asistente de carga paso a paso y
+        administración de usuarios, años y fichas.
+      </li>
+      <li>
+        API en Django Ninja, con 79 endpoints documentados en OpenAPI, a la que la SPA llama con JWT: las calculadoras de
+        los 51 indicadores normalizan y agregan el índice; además gestiona la autenticación con roles y las fichas en
+        PDF por año. Corre en Docker con waitress y Nginx.
+      </li>
+      <li>PostgreSQL guarda los valores anuales; el esquema evoluciona solo con migraciones.</li>
+    </ol>
+  </div>
+
+  <figcaption class="arch__caption">
+    <span>El cálculo vive en el backend: los tableros muestran lo que calculan las 51 funciones.</span>
+  </figcaption>
+</figure>

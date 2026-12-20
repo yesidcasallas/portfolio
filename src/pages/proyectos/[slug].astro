@@ -5,7 +5,9 @@ import Base from '../../layouts/Base.astro'
 import Nav from '../../components/Nav.astro'
 import Footer from '../../components/Footer.astro'
 import ProjectPanel from '../../components/ProjectPanel.astro'
+import CiberfamiliasArchitecture from '../../components/diagrams/CiberfamiliasArchitecture.astro'
 import GeovisorArchitecture from '../../components/diagrams/GeovisorArchitecture.astro'
+import IgaArchitecture from '../../components/diagrams/IgaArchitecture.astro'
 import IpsArchitecture from '../../components/diagrams/IpsArchitecture.astro'
 import RadarArchitecture from '../../components/diagrams/RadarArchitecture.astro'
 import { SITE, type Project } from '../../data/site'
@@ -20,7 +22,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 /** Diagramas disponibles para el campo `diagram` del frontmatter. */
-const DIAGRAMS = { radar: RadarArchitecture, ips: IpsArchitecture, geovisor: GeovisorArchitecture }
+const DIAGRAMS = { radar: RadarArchitecture, ips: IpsArchitecture, geovisor: GeovisorArchitecture, iga: IgaArchitecture, ciberfamilias: CiberfamiliasArchitecture }
 
 interface Props {
   project: Project
