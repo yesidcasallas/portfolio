@@ -1,0 +1,179 @@
+---
+/**
+ * Diagrama de arquitectura de CiberFamilias.
+ * Dos dibujos del mismo sistema: horizontal (escritorio) y vertical (móvil).
+ * Ambos son decorativos (aria-hidden); la descripción accesible va en texto.
+ */
+import './diagram.css'
+
+const roles = ['Estudiante', 'Acudiente', 'Docente']
+
+const screens = [
+  { name: 'Lecciones y juegos', detail: 'quiz, V o F, sopa de letras' },
+  { name: 'Panel docente', detail: 'avance y falencias' },
+  { name: 'Sesión', detail: 'cookies httpOnly' },
+]
+
+/* ---- Horizontal ---- */
+const wRoles = roles.map((name, i) => ({ name, y: 120 + i * 60, cy: 140 + i * 60 }))
+const wScreens = screens.map((s, i) => ({ ...s, y: 112 + i * 68 }))
+
+/* ---- Vertical ---- */
+const tRoles = roles.map((name, i) =>
+  i === 2 ? { name, x: 100, y: 86 } : { name, x: 15 + i * 170, y: 42 },
+)
+const tScreens = screens.map((s, i) => ({ ...s, y: 236 + i * 68 }))
+---
+
+<figure class="arch" data-reveal="scale">
+  <!-- Escritorio -->
+  <svg class="arch__svg arch__svg--wide" viewBox="0 0 1200 440" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="cf-arrow-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <!-- Usuarios -->
+    <text class="t t--label" x="105" y="96">USUARIOS</text>
+    {wRoles.map((r) => (
+      <path class="flow-line" d={`M185 ${r.cy}C210 ${r.cy} 210 200 236 200`} marker-end="url(#cf-arrow-w)" />
+    ))}
+    {wRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x="25" y={r.y} width="160" height="40" rx="20" />
+        <text class="t t--pill" x="105" y={r.cy + 5}>{r.name}</text>
+      </g>
+    ))}
+    <text class="t t--small" x="105" y="326">datos mínimos:</text>
+    <text class="t t--small" x="105" y="344">son menores de edad</text>
+
+    <!-- Next.js -->
+    <rect class="box box--paper" x="242" y="30" width="300" height="290" rx="20" />
+    <text class="t t--strong" x="392" y="64">Next.js 16</text>
+    <text class="t t--small" x="392" y="86">Server Components · Server Actions</text>
+    {wScreens.map((s) => (
+      <g>
+        <rect class="box box--tint" x="262" y={s.y} width="260" height="58" rx="12" />
+        <text class="t t--band-strong" x="392" y={s.y + 25}>{s.name}</text>
+        <text class="t t--band" x="392" y={s.y + 45}>{s.detail}</text>
+      </g>
+    ))}
+
+    <!-- Next.js → Valkey -->
+    <path class="flow-line" d="M392 320V350" marker-end="url(#cf-arrow-w)" />
+    <rect class="box box--paper" x="292" y="356" width="200" height="58" rx="12" />
+    <text class="t t--band-strong" x="392" y="381">Valkey</text>
+    <text class="t t--band" x="392" y="401">caché y límite de peticiones</text>
+
+    <!-- Next.js → Supabase -->
+    <path class="flow-line" d="M542 115H646" marker-end="url(#cf-arrow-w)" />
+    <text class="t t--edge" x="594" y="103">JWT</text>
+
+    <!-- Supabase autohospedado -->
+    <rect class="box box--group" x="632" y="20" width="378" height="400" rx="22" />
+    <text class="t t--label" x="821" y="62">SUPABASE AUTOHOSPEDADO</text>
+    <rect class="box box--paper" x="652" y="88" width="338" height="54" rx="12" />
+    <text class="t t--band-strong" x="821" y="112">Gateway Envoy</text>
+    <text class="t t--band" x="821" y="131">/auth y /rest</text>
+    <path class="flow-line" d="M732 142V166" marker-end="url(#cf-arrow-w)" />
+    <path class="flow-line" d="M910 142V166" marker-end="url(#cf-arrow-w)" />
+    <rect class="box box--paper" x="652" y="172" width="160" height="62" rx="12" />
+    <text class="t t--band-strong" x="732" y="198">GoTrue</text>
+    <text class="t t--band" x="732" y="218">autenticación</text>
+    <rect class="box box--paper" x="830" y="172" width="160" height="62" rx="12" />
+    <text class="t t--band-strong" x="910" y="198">PostgREST</text>
+    <text class="t t--band" x="910" y="218">API REST</text>
+    <path class="flow-line" d="M732 234V258" marker-end="url(#cf-arrow-w)" />
+    <path class="flow-line" d="M910 234V258" marker-end="url(#cf-arrow-w)" />
+    <rect class="box box--core" x="652" y="264" width="338" height="110" rx="14" />
+    <text class="t t--core-title" x="821" y="304">Postgres 17</text>
+    <text class="t t--core" x="821" y="330">seguridad por fila (RLS)</text>
+    <text class="t t--core" x="821" y="352">y calificación de los juegos</text>
+
+    <!-- Docker Compose -->
+    <text class="t t--small" x="1105" y="206">todo corre en</text>
+    <text class="t t--strong" x="1105" y="232">Docker</text>
+    <text class="t t--strong" x="1105" y="256">Compose</text>
+  </svg>
+
+  <!-- Móvil -->
+  <svg class="arch__svg arch__svg--tall" viewBox="0 0 360 980" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="cf-arrow-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="arrowhead" d="M0 0L10 5 0 10Z" />
+      </marker>
+    </defs>
+
+    <text class="t t--label" x="180" y="26">USUARIOS</text>
+    {tRoles.map((r) => (
+      <g>
+        <rect class="box box--paper" x={r.x} y={r.y} width="160" height="36" rx="18" />
+        <text class="t t--band-strong" x={r.x + 80} y={r.y + 23}>{r.name}</text>
+      </g>
+    ))}
+
+    <path class="flow-line" d="M180 132V158" marker-end="url(#cf-arrow-t)" />
+
+    <rect class="box box--paper" x="15" y="164" width="330" height="290" rx="20" />
+    <text class="t t--strong" x="180" y="196">Next.js 16</text>
+    <text class="t t--small" x="180" y="218">Server Components · Server Actions</text>
+    {tScreens.map((s) => (
+      <g>
+        <rect class="box box--tint" x="35" y={s.y} width="290" height="56" rx="12" />
+        <text class="t t--band-strong" x="180" y={s.y + 24}>{s.name}</text>
+        <text class="t t--band" x="180" y={s.y + 44}>{s.detail}</text>
+      </g>
+    ))}
+
+    <!-- Next.js → Valkey (rama) y → Supabase -->
+    <path class="flow-line" d="M180 462V560" marker-end="url(#cf-arrow-t)" />
+    <text class="t t--edge t--end" x="166" y="540">JWT</text>
+    <path class="flow-line" d="M180 490H226" marker-end="url(#cf-arrow-t)" />
+    <rect class="box box--paper" x="232" y="464" width="113" height="54" rx="12" />
+    <text class="t t--band-strong" x="288" y="487">Valkey</text>
+    <text class="t t--band" x="288" y="506">caché · límite</text>
+
+    <rect class="box box--group" x="15" y="566" width="330" height="372" rx="20" />
+    <text class="t t--label" x="180" y="596">SUPABASE AUTOHOSPEDADO</text>
+    <rect class="box box--paper" x="35" y="612" width="290" height="46" rx="12" />
+    <text class="t t--band-strong" x="180" y="640">Gateway Envoy</text>
+    <path class="flow-line" d="M103 658V678" marker-end="url(#cf-arrow-t)" />
+    <path class="flow-line" d="M257 658V678" marker-end="url(#cf-arrow-t)" />
+    <rect class="box box--paper" x="35" y="684" width="137" height="58" rx="12" />
+    <text class="t t--band-strong" x="103" y="708">GoTrue</text>
+    <text class="t t--band" x="103" y="728">autenticación</text>
+    <rect class="box box--paper" x="188" y="684" width="137" height="58" rx="12" />
+    <text class="t t--band-strong" x="257" y="708">PostgREST</text>
+    <text class="t t--band" x="257" y="728">API REST</text>
+    <path class="flow-line" d="M103 742V762" marker-end="url(#cf-arrow-t)" />
+    <path class="flow-line" d="M257 742V762" marker-end="url(#cf-arrow-t)" />
+    <rect class="box box--core" x="35" y="768" width="290" height="110" rx="14" />
+    <text class="t t--core-title" x="180" y="808">Postgres 17</text>
+    <text class="t t--core" x="180" y="834">seguridad por fila (RLS)</text>
+    <text class="t t--core" x="180" y="856">y calificación de los juegos</text>
+    <text class="t t--small" x="180" y="914">todo corre en Docker Compose</text>
+  </svg>
+
+  <!-- Descripción para lectores de pantalla -->
+  <div class="visually-hidden">
+    <p>Diagrama de arquitectura de CiberFamilias:</p>
+    <ol>
+      <li>Usuarios: estudiantes, acudientes y docentes. Como los estudiantes son menores de edad, se piden datos mínimos.</li>
+      <li>
+        Aplicación en Next.js 16 con Server Components y Server Actions: lecciones y juegos (quiz, verdadero o falso y
+        sopa de letras), panel docente con el avance y las falencias, y sesión con cookies httpOnly.
+      </li>
+      <li>Valkey guarda en caché el catálogo de cursos y limita las peticiones de inicio de sesión y de intentos.</li>
+      <li>
+        Supabase autohospedado, al que Next.js llama con el JWT del usuario: un gateway Envoy reparte entre GoTrue, que
+        autentica, y PostgREST, la API REST. Postgres 17 aplica la seguridad por fila y califica los juegos.
+      </li>
+      <li>Todo corre en Docker Compose.</li>
+    </ol>
+  </div>
+
+  <figcaption class="arch__caption">
+    <span>Los juegos se califican en la base de datos: el navegador nunca ve cuál es la respuesta correcta.</span>
+  </figcaption>
+</figure>

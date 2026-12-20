@@ -31,7 +31,7 @@ const proyectos = defineCollection({
   schema: z.object({
     proyecto: z.string().optional(),
     /** Diagrama de arquitectura a mostrar en "Cómo funciona". */
-    diagram: z.enum(['radar', 'ips', 'geovisor', 'iga']).optional(),
+    diagram: z.enum(['radar', 'ips', 'geovisor', 'iga', 'ciberfamilias']).optional(),
     /** Pasos del flujo "Cómo funciona", en orden. */
     flow: z
       .array(

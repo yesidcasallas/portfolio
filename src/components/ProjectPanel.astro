@@ -1,6 +1,6 @@
 ---
 /**
- * Ilustración animada de un proyecto (radar, documento, mapa, red, estudio, medidor).
+ * Ilustración animada de un proyecto (radar, documento, mapa, red, estudio, medidor, escudo).
  * La usan la lista de proyectos y la página de cada proyecto.
  */
 import type { Project } from '../data/site'
@@ -201,6 +201,37 @@ const gaugeBars = [
     </svg>
   )}
 
+  {motif === 'shield' && (
+    <svg class="art" viewBox="0 0 400 300" focusable="false">
+      <path class="thin dashed" d="M60 150A140 112 0 0 1 340 150" />
+      <path class="o fg" d="M200 34L292 68V142C292 204 252 246 200 268C148 246 108 204 108 142V68Z" />
+      <path class="thin" d="M200 56L272 83V142C272 192 242 226 200 246C158 226 128 192 128 142V83Z" />
+      <path class="o shackle" d="M180 140V122A20 20 0 0 1 220 122V140" />
+      <rect class="o fp" x="166" y="138" width="68" height="56" rx="10" />
+      <circle class="o fy" cx="200" cy="160" r="7" />
+      <path class="o" d="M200 167V180" />
+      <g class="badge" style="--d:0s">
+        <g transform="translate(62 214) rotate(-10)">
+          <rect class="o fb" x="-30" y="-24" width="60" height="48" rx="10" />
+          <path class="o fp" d="M-14 0l9 9 19-19" fill="none" />
+        </g>
+      </g>
+      <g class="badge" style="--d:0.15s">
+        <g transform="translate(336 96)">
+          <circle class="o fk" r="28" />
+          <path class="o fy fx" d="M0-15l4.4 9 9.9 1.4-7.2 7 1.7 9.9L0 7.6-8.8 12.3-7.1 2.4-14.3-4.6l9.9-1.4z" />
+        </g>
+      </g>
+      <g class="badge" style="--d:0.3s">
+        <g transform="translate(330 222) rotate(12)">
+          <rect class="o fv" x="-26" y="-18" width="52" height="36" rx="8" />
+          <path class="o fp" d="M-12-4h24M-12 6h14" />
+        </g>
+      </g>
+      <path class="o fy fx sparkle" d="M84 54l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+    </svg>
+  )}
+
   {motif === 'network' && (
     <svg class="art" viewBox="0 0 400 300" focusable="false">
       {edges.map((e) => <line class="thin" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} />)}
@@ -378,6 +409,22 @@ const gaugeBars = [
     transition-delay: calc(0.55s + var(--d, 0s));
   }
   :global(.js) .panel:not(.is-in) .bar { scale: 1 0; }
+
+  /* Escudo: las insignias aparecen una tras otra */
+  .shackle { fill: none; stroke-width: calc(var(--ill-sw) * 2.2); }
+  :global([data-theme='dark']) .shackle { stroke-width: 1.6; }
+  .badge {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      scale var(--dur-base) var(--ease-pop),
+      opacity var(--dur-fast) ease;
+    transition-delay: calc(0.45s + var(--d, 0s));
+  }
+  :global(.js) .panel:not(.is-in) .badge {
+    scale: 0.4;
+    opacity: 0;
+  }
 
   /* Red neuronal */
   .pulse {
