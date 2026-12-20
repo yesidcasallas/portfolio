@@ -54,6 +54,7 @@ export interface Project {
   /** Forma decorativa del panel visual. */
   motif: 'radar' | 'ledger' | 'map' | 'network' | 'studio'
   repo?: string
+  /** URL del proyecto en línea. Su botón dice «Ver proyecto» y se muestra en la página del proyecto. */
   demo?: string
 }
 

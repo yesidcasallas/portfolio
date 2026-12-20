@@ -29,7 +29,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
   const projects = PROJECTS.map((p) => {
     const link = pages.has(p.id) ? url(`/proyectos/${p.id}`) : url('/proyectos')
-    return `- [${p.title}](${link}): ${p.description}${p.demo ? ` Demo: ${p.demo}` : ''}`
+    return `- [${p.title}](${link}): ${p.description}${p.demo ? ` En línea: ${p.demo}` : ''}`
   })
 
   const blog = posts.map((post) => `- [${post.data.title}](${url(`/blog/${post.id}`)}): ${post.data.description}`)
@@ -70,7 +70,7 @@ export async function buildLlmsFullTxt(): Promise<string> {
     const page = pages.get(p.id)
     const parts = [`## ${p.title}`, '', `${p.kicker}${p.tech.length ? ` · ${p.tech.join(', ')}` : ''}`, '', p.description]
     if (page) {
-      parts.splice(2, 0, `URL: ${url(`/proyectos/${p.id}`)}${p.demo ? ` · Demo: ${p.demo}` : ''}`, '')
+      parts.splice(2, 0, `URL: ${url(`/proyectos/${p.id}`)}${p.demo ? ` · En línea: ${p.demo}` : ''}`, '')
       const { flow } = page.entry.data
       if (flow.length) {
         parts.push('', '### Cómo funciona', '', ...flow.map((s, i) => `${i + 1}. **${s.label} — ${s.title}:** ${s.detail}`))
