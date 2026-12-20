@@ -101,6 +101,7 @@ export const PROJECTS: Project[] = [
     highlight: '9 capas oficiales',
     tech: ['Next.js', 'TypeScript', 'MapLibre GL', 'zod', 'Playwright', 'Docker'],
     motif: 'map',
+    demo: 'https://visor.yesidcasallas.com/',
   },
   {
     id: 'deteccion-ia',
